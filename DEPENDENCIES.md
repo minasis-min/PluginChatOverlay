@@ -7,13 +7,13 @@ PluginChatOverlay uses the libraries provided by the Dalamud host. Host DLLs are
 | .NET SDK | 10.0.302, latest patch within this feature band | Build tool; `global.json` |
 | Dalamud | 15.0.3.6, API 15 | Host references in `.dependencies/Dalamud-15.0.3.6/` |
 | FFXIVClientStructs | Source commit `313161e448e335adddd928f8a0212b2c328b5659` | Host-owned client bindings |
-| MinasisUI | 1.0.10, local kit verified 2026-11-10 (DLL/source SHA256 in ADOPTION.json) | Fixed MinasisUI.dll reference |
+| MinasisUI | 1.0.26, local kit verified 2026-11-28 (DLL/source SHA256 in ADOPTION.json) | Fixed MinasisUI.dll reference |
 
 The supported Dalamud.dll SHA256 is `C726C1DE70B76A7ACC970F48E29589CD61205F08DAEC9586D112A977583055F5`, module ID `9a6f3e4f-c2f0-46f4-b211-7013dde20a8b`. The supported FFXIVClientStructs module ID is `7fda2a82-4ca8-49d0-9687-4c8eac011509`. The plugin checks these compatibility boundaries. Changing them requires implementation review and testing, not just editing a version number.
 
 Build references: Dalamud, Dalamud.Bindings.ImGui, FFXIVClientStructs, InteropGenerator.Runtime, Lumina, Lumina.Excel, Newtonsoft.Json. Tests additionally use the host's Mono.Cecil and cimgui.dll. The SDK must include their runtime dependencies to execute checks.
 
-MinasisUI.dll is pinned under `vendor/MinasisUI/1.0.10/`; its SHA256 is verified before building and the DLL is included in Dev output and the distribution ZIP. The MIT license and source adoption manifest are retained. Settings use WorkspaceUi, WorkspaceWindow, WorkspaceFonts and shared controls. The former embedded implementation is retained in the Git history. No Demo or Preview is included.
+MinasisUI.dll is pinned under `vendor/MinasisUI/1.0.26/`; its SHA256 is verified before building and the DLL is included in Dev output and the distribution ZIP. The MIT license and source adoption manifest are retained. Settings use WorkspaceUi, WorkspaceWindow, WorkspaceFonts and shared controls. Historical 0.1.14 sources are retained as history and are not compiled. No Demo or Preview is included.
 
 External component licenses and attribution are listed below. PluginChatOverlay's MIT license covers its original code and assets; it does not relicense the host or game resources.
 

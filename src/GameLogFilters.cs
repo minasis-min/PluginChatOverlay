@@ -1,3 +1,4 @@
+using Dalamud.Game;
 using Dalamud.Plugin.Services;
 using Lumina.Excel.Sheets;
 
@@ -14,21 +15,25 @@ internal sealed record GameLogFilterEntry(uint Id, string Name, int Kind, ushort
 /// <summary>The game's own LogFilter rows supply labels, order and relation masks.</summary>
 internal sealed class GameLogCatalog
 {
-    public static readonly string[] Subjects = ["自分", "パーティ", "アライアンス", "他人", "交戦状態の敵", "非交戦状態の敵", "友好的なNPC",
-        "自分のペット/バディ", "パーティのペット/バディ", "アライアンスのペット/バディ", "他人のペット/バディ"];
+    public static string[] Subjects =>  [PluginText.Get("Self"), PluginText.Get("Party"), PluginText.Get("Alliance"), PluginText.Get("Others"), PluginText.Get("EngagedEnemies"), PluginText.Get("UnengagedEnemies"), PluginText.Get("FriendlyNPCs"),
+        PluginText.Get("YourPetsAndCompanions"), PluginText.Get("PartyPetsAndCompanions"), PluginText.Get("AlliancePetsAndCompanions"), PluginText.Get("OtherPetsAndCompanions")];
     public GameLogFilterEntry[] Entries { get; }
     private readonly Dictionary<int, GameLogFilterEntry[]> byKind;
     private readonly Dictionary<int, GameLogFilterEntry[]> byCategory;
+    private readonly IDataManager? data;
+    private readonly IPluginLog? log;
     public bool Available => Entries.Length > 0;
     public string Diagnostic { get; }
 
-    internal GameLogCatalog(IEnumerable<GameLogFilterEntry> entries, string diagnostic = "ゲームのログフィルターを読み込み済み")
+    internal GameLogCatalog(IEnumerable<GameLogFilterEntry> entries, string? diagnostic = null, IDataManager? data = null, IPluginLog? log = null)
     {
+        this.data = data;
+        this.log = log;
         Entries = entries.Where(e => e.Kind > 0 && e.Name.Length > 0 && e.Order > 0
             && (e.Category is 1 or 2 || e.Category is >= 4 and <= 14)).OrderBy(e => e.Category).ThenBy(e => e.Order).ToArray();
         byKind = Entries.GroupBy(e => e.Kind).ToDictionary(g => g.Key, g => g.ToArray());
         byCategory = Entries.GroupBy(e => e.Category).ToDictionary(g => g.Key, g => g.ToArray());
-        Diagnostic = diagnostic;
+        Diagnostic = diagnostic ?? PluginText.Get("LoadedGameLogFilters");
     }
     public static GameLogCatalog Load(IDataManager data, IPluginLog log)
     {
@@ -36,16 +41,32 @@ internal sealed class GameLogCatalog
         {
             var entries = data.GetExcelSheet<LogFilter>().Select(row => new GameLogFilterEntry(row.RowId,
                 row.Name.ExtractText(), row.LogKind, row.Caster, row.Target, row.Category, row.DisplayOrder)).ToArray();
-            var catalog = new GameLogCatalog(entries);
-            if (!catalog.Available) throw new InvalidDataException("LogFilterに対応項目がありません。");
+            var catalog = new GameLogCatalog(entries, data: data, log: log);
+            if (!catalog.Available) throw new InvalidDataException(PluginText.Get("NoMatchingLogFilterEntries"));
             return catalog;
         }
         catch (Exception ex)
         {
             log.Warning(ex, "Native log filters unavailable; original game output is preserved");
-            return new([], "ゲームログのフィルターを読み込めませんでした。");
+            return new([], PluginText.Get("CouldNotLoadGameLogFilters"));
         }
     }
+    internal Dictionary<uint, string> LoadLabels(bool english)
+    {
+        if (data == null) return [];
+        try
+        {
+            var language = english ? ClientLanguage.English : ClientLanguage.Japanese;
+            return data.GetExcelSheet<LogFilter>(language).Select(row => (row.RowId, Name: row.Name.ExtractText()))
+                .Where(row => !string.IsNullOrWhiteSpace(row.Name)).ToDictionary(row => row.RowId, row => row.Name);
+        }
+        catch (Exception ex)
+        {
+            log?.Debug(ex, "Localized game filter labels unavailable");
+            return [];
+        }
+    }
+
     // These two kinds share one checkbox in the native filter UI.
     public static int CanonicalKind(int kind) => kind switch { 13 => 12, 32 => 14, _ => kind };
     public GameLogFilterEntry[] Category(int category) => byCategory.GetValueOrDefault(category) ?? [];

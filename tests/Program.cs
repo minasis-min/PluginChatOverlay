@@ -22,6 +22,12 @@ var detour=typeof(Probe).GetMethod("Detour",flags)!;
 var update=typeof(Probe).GetMethod("UpdateQueue",flags)!;
 var origin=new QueueOrigin(detour,update);
 void Check(bool value,string name) { if (!value) throw new Exception(name); Console.WriteLine("PASS "+name); }
+Check(SettingsStore.Parse("{}").DisplayLanguage == null, "Language: legacy settings have no override");
+PluginText.SetLanguage(null, japaneseClient: false);
+Check(PluginText.Get("General") == "General", "Language: non-Japanese client starts with English");
+var savedLanguage = SettingsStore.Parse("""{"DisplayLanguage":"ja"}""");
+PluginText.SetLanguage(savedLanguage.DisplayLanguage, japaneseClient: false);
+Check(PluginText.Get("General") == "基本", "Language: saved Japanese overrides the client");
 Check(origin.Matches([detour,update]),"queue proof");
 Check(!origin.Matches([detour]),"missing caller fails open");
 Check(!origin.Matches([detour,null,update]),"native boundary fails open");

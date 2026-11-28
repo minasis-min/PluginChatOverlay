@@ -37,9 +37,9 @@ public sealed partial class Plugin
         chat.PrintError("日本語エラー・PrintError");
         chat.Print(new XivChatEntry { Type = XivChatType.Say, Name = new SeString(new TextPayload("PCOテスト送信者")), Message = new SeString(new TextPayload("任意種別Say・プラグイン出力")) });
         var text = new SeStringBuilder().AddText("日本語リンク試験: ")
-            .Add(link).AddUiForeground(45).AddText("クリックして設定を開く")
+            .Add(link).AddUiForeground(45).AddText(PluginText.Get("ClickToOpenSettings"))
             .AddUiForegroundOff().Add(RawPayload.LinkTerminator).AddText(" 長い文章を挟んで、狭いウィンドウで折り返しと色の隣接を確認してください。 ")
-            .Add(link).AddText("二つ目の設定リンク").Add(RawPayload.LinkTerminator).Build();
+            .Add(link).AddText(PluginText.Get("SecondSettingsLink")).Add(RawPayload.LinkTerminator).Build();
         chat.Print(text);
     }
 }

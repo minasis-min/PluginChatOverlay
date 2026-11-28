@@ -1,7 +1,7 @@
 . "$PSScriptRoot/Environment.ps1"
 & "$PSScriptRoot/build.ps1" -Distribution
 
-$taskUiVendor = Join-Path $ProjectRoot 'vendor/MinasisUI/1.0.10'
+$taskUiVendor = Join-Path $ProjectRoot 'vendor/MinasisUI/1.0.26'
 $taskUiOrigin = Get-Content -LiteralPath (Join-Path $taskUiVendor 'ADOPTION.json') -Raw | ConvertFrom-Json
 $taskBinary = Join-Path $ProjectRoot 'artifacts/distribution-build/bin/Release/net10.0-windows'
 $taskDll = Join-Path $taskBinary 'PluginChatOverlay.dll'
@@ -90,7 +90,7 @@ $taskEntry.CategoryTags = @('UI')
 $taskEntry.DownloadLinkInstall = "$taskReleaseBase/PluginChatOverlay.zip"
 $taskEntry.DownloadLinkUpdate = "$taskReleaseBase/PluginChatOverlay.zip"
 $taskEntry.LastUpdate = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-$taskEntry.Changelog = '対応するプラグインのトースト通知の表示、Lifestream移動案内の分離、チャットタブの並べ替えを追加。設定画面を整理しました。'
+$taskEntry.Changelog = '設定画面と操作メニューが英語・日本語に対応しました。ゲームログの分類名も表示言語に合わせます。UI方式と言語の切り替えは「基本」にまとめました。'
 $taskEntry | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath (Join-Path $taskDirectory 'repo-entry.json') -Encoding utf8NoBOM
 Write-Output "Verified release package: $taskZip"
 Write-Output "ZIP SHA256: $taskHash"

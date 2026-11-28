@@ -9,7 +9,7 @@ public sealed partial class Plugin
     private bool settingsChanged, resetSettingsScroll;
     private bool? lastSettingsMinasis;
 
-    private static readonly string[] SettingsPages = ["基本", "タブ", "レイアウト", "操作", "履歴", "診断・共存"];
+    private static string[] SettingsPages => [PluginText.Get("General"), PluginText.Get("Tabs"), PluginText.Get("Layout"), PluginText.Get("Controls"), PluginText.Get("History"), PluginText.Get("Diagnostics")];
 
     private void DrawConfig()
     {
@@ -21,7 +21,7 @@ public sealed partial class Plugin
             ImGui.SetNextWindowFocus(); ImGui.SetNextWindowCollapsed(false, ImGuiCond.Always);
             focusConfig = false;
         }
-        var draw = ImGui.Begin("Plugin Chat Overlay 設定###PluginChatOverlay.Config", ref configOpen, ImGuiWindowFlags.NoSavedSettings);
+        var draw = ImGui.Begin(PluginText.Get("PluginChatOverlaySettings"), ref configOpen, ImGuiWindowFlags.NoSavedSettings);
         try
         {
             if (!draw) return;
@@ -46,9 +46,10 @@ public sealed partial class Plugin
                     {
                         try
                         {
-                            for (var i = 0; i < SettingsPages.Length; i++)
+                            var pages = SettingsPages;
+                            for (var i = 0; i < pages.Length; i++)
                             {
-                                if (!ImGui.BeginTabItem(SettingsPages[i], requestedSettingsPage == i ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None)) continue;
+                                if (!ImGui.BeginTabItem(pages[i] + "###settings-page-" + i, requestedSettingsPage == i ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None)) continue;
                                 try
                                 {
                                     if (settingsPage != i) resetSettingsScroll = true;
@@ -92,7 +93,7 @@ public sealed partial class Plugin
             5 => DrawSettingsDiagnostics(),
             _ => false,
         };
-        if (saveNotice.Length > 0) ImGui.TextWrapped(saveNotice);
+        if (saveNotice.Length > 0) ImGui.TextWrapped(PluginText.Get(saveNotice));
     }
     private bool DrawSettingsDiagnostics() { DrawDiagnostics(); return false; }
 }

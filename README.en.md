@@ -14,6 +14,8 @@ Plugin Chat Overlay separates plugin notifications into an overlay with configur
 https://raw.githubusercontent.com/minasis-min/Minasis-Dalamud-Plugins/main/pluginmaster.json
 ```
 
+In General, use Language to switch between English and Japanese.
+
 ## Features
 
 - Copies selected game logs to the overlay while keeping them in the game's chat. Each tab can show a different set of logs.

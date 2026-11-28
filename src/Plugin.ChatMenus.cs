@@ -6,8 +6,8 @@ public sealed partial class Plugin
 {
     private void TabBarMenu(string windowId)
     {
-        if (ImGui.MenuItem(settings.ShowTabs ? "タブバーを隠す" : "タブバーを表示")) { SetTabBarVisible(!settings.ShowTabs); Save(); }
-        if (!ImGui.BeginMenu("タブを切り替え")) return;
+        if (ImGui.MenuItem(settings.ShowTabs ? PluginText.Get("HideTabBar") : PluginText.Get("ShowTabBar"))) { SetTabBarVisible(!settings.ShowTabs); Save(); }
+        if (!ImGui.BeginMenu(PluginText.Label("SwitchTab"))) return;
         try
         {
             foreach (var tab in settings.WindowTabs(windowId))
@@ -23,9 +23,9 @@ public sealed partial class Plugin
         if (!ImGui.BeginPopupContextWindow("WindowMenu", ImGuiPopupFlags.MouseButtonRight | ImGuiPopupFlags.NoOpenOverItems)) return;
         try
         {
-            if (ImGui.MenuItem("設定を開く")) configOpen = true;
+            if (ImGui.MenuItem(PluginText.Label("OpenSettings"))) configOpen = true;
             TabBarMenu(tab?.Id ?? "main");
-            if (tab != null && ImGui.MenuItem("他のウィンドウにタブとしてまとめる"))
+            if (tab != null && ImGui.MenuItem(PluginText.Label("MoveTabToAnotherWindow")))
             { settings.Attach(tab, settings.Tabs.FirstOrDefault(t => t.Detached && t.Id != tab.Id)?.Id ?? "main"); tab.Visible = true; Save(); }
         }
         finally { ImGui.EndPopup(); }
@@ -38,7 +38,7 @@ public sealed partial class Plugin
         try
         {
             TabBarMenu(windowId);
-            if (ImGui.MenuItem("設定を開く")) configOpen = true;
+            if (ImGui.MenuItem(PluginText.Label("OpenSettings"))) configOpen = true;
         }
         finally { ImGui.EndPopup(); }
     }
@@ -49,10 +49,10 @@ public sealed partial class Plugin
         if (!ImGui.BeginPopupContextItem("Copy")) return;
         try
         {
-            if (ImGui.MenuItem("このログをコピー")) ImGui.SetClipboardText(doc.Text);
-            if (state.Selection.Dragged && ImGui.MenuItem("選択した文章をコピー")) CopySelection(state, docs);
-            if (ImGui.MenuItem("最下部へ移動")) { state.Follow = true; state.Jump = true; }
-            if (ImGui.MenuItem("設定を開く")) configOpen = true;
+            if (ImGui.MenuItem(PluginText.Label("CopyThisMessage"))) ImGui.SetClipboardText(doc.Text);
+            if (state.Selection.Dragged && ImGui.MenuItem(PluginText.Label("CopySelectedText"))) CopySelection(state, docs);
+            if (ImGui.MenuItem(PluginText.Label("JumpToBottom"))) { state.Follow = true; state.Jump = true; }
+            if (ImGui.MenuItem(PluginText.Label("OpenSettings"))) configOpen = true;
             TabBarMenu(windowId);
         }
         finally { ImGui.EndPopup(); }

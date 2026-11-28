@@ -6,30 +6,39 @@ namespace PluginChatOverlay;
 public sealed partial class Plugin
 {
     private int gameFilterSubject, gameFilterCategory;
-    private static readonly MinasisUI.UiChoice[] GameSubjectChoices = GameLogCatalog.Subjects.Select((s, i) => new MinasisUI.UiChoice(i.ToString(), s)).ToArray();
-    private static readonly MinasisUI.UiChoice[] GameCategoryChoices = [new("chat", "チャット"), new("battle", "バトル"), new("announce", "アナウンス")];
+    private bool? gameFilterLabelsEnglish;
+    private IReadOnlyDictionary<uint, string> localizedGameFilterLabels = new Dictionary<uint, string>();
+
+    private void RefreshGameFilterLabels()
+    {
+        if (gameFilterLabelsEnglish == PluginText.IsEnglish) return;
+        gameFilterLabelsEnglish = PluginText.IsEnglish;
+        localizedGameFilterLabels = gameLogCatalog.LoadLabels(PluginText.IsEnglish);
+    }
+    private static MinasisUI.UiChoice[] GameSubjectChoices =>  GameLogCatalog.Subjects.Select((s, i) => new MinasisUI.UiChoice(i.ToString(), s)).ToArray();
+    private static MinasisUI.UiChoice[] GameCategoryChoices =>  [new("chat", PluginText.Get("Chat")), new("battle", PluginText.Get("Battle")), new("announce", PluginText.Get("Announcements"))];
     private bool DrawGameLogFilters(ChatTab tab)
     {
-        UiSection("ゲームログ");
+        UiSection(PluginText.Get("GameLogs"));
         var filter = tab.GameLogs;
         var enabled = filter.Enabled;
         var changed = false;
-        if (UiCheckbox("このタブにゲームログを表示", ref enabled)) { filter.Enabled = enabled; changed = true; }
+        if (UiCheckbox(PluginText.Label("ShowGameLogsOnThisTab"), ref enabled)) { filter.Enabled = enabled; changed = true; }
         var showMapMessages = filter.ShowMapMessages;
-        if (UiCheckbox("マップリンク付きの発言を表示", ref showMapMessages)) { filter.ShowMapMessages = showMapMessages; changed = true; }
-        UiDescription("マップリンク付きの発言は、ゲームログの表示とは別に選べます。");
-        if (!settings.CopyGameLogs) UiDescription("カテゴリで選んだログの取り込みには「基本」の「ゲームログをコピー」をONにしてください。");
-        UiDescription("選択したログをコピーします。ゲーム側のログ・フィルターは変わりません。");
+        if (UiCheckbox(PluginText.Label("ShowMessagesWithMapLinks"), ref showMapMessages)) { filter.ShowMapMessages = showMapMessages; changed = true; }
+        UiDescription(PluginText.Get("MessagesWithMapLinksCanBe"));
+        if (!settings.CopyGameLogs) UiDescription(PluginText.Get("EnableCopyGameLogsUnderGeneral"));
+        UiDescription(PluginText.Get("SelectedLogsAreCopiedTheGame"));
         if (!gameLogCatalog.Available) { UiDescription(gameLogCatalog.Diagnostic); return changed; }
         ImGui.BeginDisabled(!filter.Enabled);
         try
         {
             changed |= DrawGameLogBulkActions(filter);
 
-            UiDropdown("game-category","分類",ref gameFilterCategory,GameCategoryChoices,280 * ImGuiHelpers.GlobalScale);
+            UiDropdown("game-category",PluginText.Get("Category"),ref gameFilterCategory,GameCategoryChoices,280 * ImGuiHelpers.GlobalScale);
             if (gameFilterCategory == 1)
             {
-                UiDropdown("battle-subject","主体",ref gameFilterSubject,GameSubjectChoices,280 * ImGuiHelpers.GlobalScale);
+                UiDropdown("battle-subject",PluginText.Get("Source"),ref gameFilterSubject,GameSubjectChoices,280 * ImGuiHelpers.GlobalScale);
             }
             changed |= DrawGameLogCategory(filter, gameFilterCategory == 0 ? 1 : gameFilterCategory == 2 ? 2 : gameFilterSubject + 4);
         }
@@ -39,26 +48,28 @@ public sealed partial class Plugin
     private bool DrawGameLogBulkActions(GameLogFilter filter)
     {
         var changed = false;
-        if (UiButton("全項目を選択###all-game-filters-on"))
+        if (UiButton(PluginText.Label("SelectAll")))
         { filter.Rows.UnionWith(gameLogCatalog.Entries.Select(e => e.Id)); changed = true; }
         ImGui.SameLine();
-        if (UiButton("全項目を解除###all-game-filters-off")) { filter.Rows.Clear(); changed = true; }
+        if (UiButton(PluginText.Label("ClearAll"))) { filter.Rows.Clear(); changed = true; }
         return changed;
     }
     private bool DrawGameLogCategory(GameLogFilter filter, int category)
     {
+        RefreshGameFilterLabels();
         var entries = gameLogCatalog.Category(category);
         var changed = false;
-        if (UiButton("この一覧を選択")) { filter.Rows.UnionWith(entries.Select(e => e.Id)); changed = true; }
+        if (UiButton(PluginText.Label("SelectThisList"))) { filter.Rows.UnionWith(entries.Select(e => e.Id)); changed = true; }
         ImGui.SameLine();
-        if (UiButton("この一覧を解除")) { filter.Rows.ExceptWith(entries.Select(e => e.Id)); changed = true; }
+        if (UiButton(PluginText.Label("ClearThisList"))) { filter.Rows.ExceptWith(entries.Select(e => e.Id)); changed = true; }
         var visible = ImGui.BeginChild("NativeFilterEntries", new(0, 290 * ImGuiHelpers.GlobalScale), false);
         try
         {
             if (visible) foreach (var entry in entries)
             {
                 var selected = filter.Rows.Contains(entry.Id);
-                if (!UiListCheckbox(entry.Name + "###game-filter-" + entry.Id, ref selected)) continue;
+                var label = localizedGameFilterLabels.GetValueOrDefault(entry.Id, entry.Name);
+                if (!UiListCheckbox(label + "###game-filter-" + entry.Id, ref selected)) continue;
                 if (selected) filter.Rows.Add(entry.Id); else filter.Rows.Remove(entry.Id);
                 changed = true;
             }

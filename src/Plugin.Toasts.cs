@@ -96,7 +96,7 @@ public sealed partial class Plugin
         {
             // Stop interception before restoring captured notifications to the host queue.
             // A renderer failure must not cause a recapture loop or suspend chat separation.
-            try { toastCapture?.Suspend("描画に失敗しました。再ロードしてください。"); }
+            try { toastCapture?.Suspend(PluginText.Get("RenderingFailedReloadThePlugin")); }
             finally { StopPluginToasts(); }
             foreach (var banner in banners)
                 try { toastService?.ShowQuest(Dalamud.Game.Text.SeStringHandling.SeString.Parse(banner.Bytes), new QuestToastOptions { Position = banner.Position, IconId = banner.IconId, PlaySound = false }); }
@@ -109,41 +109,41 @@ public sealed partial class Plugin
     private void StopPluginToasts() { toastReadyAt = 0; toastQueue.Clear(); }
     private bool DrawPluginToastToggle()
     {
-        UiSection("トースト通知");
+        UiSection(PluginText.Get("ToastNotifications"));
         var enabled = settings.SeparatePluginToasts;
-        var changed = UiCheckbox("プラグイン由来のトーストをPCOの描画で表示", ref enabled);
+        var changed = UiCheckbox(PluginText.Label("DisplaySupportedPluginToastsInPCO"), ref enabled);
         if (changed) { settings.SeparatePluginToasts = enabled; StopPluginToasts(); }
-        UiDescription("対応するプラグイン由来のトースト通知をPCOが表示します。未対応の通知、ネイティブ由来の通知は通常通り表示されます。");
-        if (UiButton("通知テスト")) TestPluginToast();
+        UiDescription(PluginText.Get("PCODrawsSupportedPluginToastsOther"));
+        if (UiButton(PluginText.Label("TestToast"))) TestPluginToast();
         return changed;
     }
     private bool DrawPluginToastSettings() => SettingsCard("DrawPluginToastSettings", DrawPluginToastSettingsBody);
     private bool DrawPluginToastSettingsBody()
     {
-        UiSection("トースト通知");
+        UiSection(PluginText.Get("ToastNotifications"));
         var changed = false;
         var fontSize = settings.ToastFontSize;
-        if (UiInputInt("文字サイズ (px)", ref fontSize))
+        if (UiInputInt(PluginText.Label("TextSizePx"), ref fontSize))
         {
             settings.ToastFontSize = Math.Clamp(fontSize, 16, 48);
             RebuildToastFont(); changed = true;
         }
         var background = ImGui.ColorConvertU32ToFloat4(settings.ToastBackgroundColor);
         var colorChanged = minasisFrame
-            ? ui.ColorInput("toast-background", "背景色・透明度", ref background)
-            : ImGui.ColorEdit4("背景色・透明度", ref background);
+            ? ui.ColorInput("toast-background", PluginText.Get("BackgroundColorAndOpacity"), ref background)
+            : ImGui.ColorEdit4(PluginText.Label("BackgroundColorAndOpacity"), ref background);
         if (colorChanged) { settings.ToastBackgroundColor = ImGui.ColorConvertFloat4ToU32(background); changed = true; }
-        if (UiButton("背景色を初期値に戻す")) { settings.ToastBackgroundColor = Settings.DefaultToastBackgroundColor; changed = true; }
-        if (UiButton("トーストの表示テスト")) TestPluginToast();
+        if (UiButton(PluginText.Label("ResetBackgroundColor"))) { settings.ToastBackgroundColor = Settings.DefaultToastBackgroundColor; changed = true; }
+        if (UiButton(PluginText.Label("TestToasts"))) TestPluginToast();
         return changed;
     }
     private void TestPluginToast(bool pair = false)
     {
         if (pair)
         {
-            toastService?.ShowQuest("PCO 通知A", new QuestToastOptions { IconId = 111, PlaySound = false });
-            toastService?.ShowQuest("PCO 通知B", new QuestToastOptions { IconId = 111, PlaySound = false });
+            toastService?.ShowQuest(PluginText.Get("PCOToastA"), new QuestToastOptions { IconId = 111, PlaySound = false });
+            toastService?.ShowQuest(PluginText.Get("PCOToastB"), new QuestToastOptions { IconId = 111, PlaySound = false });
         }
-        else toastService?.ShowQuest("PCO トースト表示テスト", new QuestToastOptions { IconId = 111, PlaySound = false });
+        else toastService?.ShowQuest(PluginText.Get("PCOToastTest"), new QuestToastOptions { IconId = 111, PlaySound = false });
     }
 }

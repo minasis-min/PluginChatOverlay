@@ -14,6 +14,8 @@
 https://raw.githubusercontent.com/minasis-min/Minasis-Dalamud-Plugins/main/pluginmaster.json
 ```
 
+「基本」の「言語」で English／日本語を切り替えられます。
+
 ## 主な機能
 
 - ゲームログを元のチャットに残したままコピー表示し、タブごとに表示項目を選択。

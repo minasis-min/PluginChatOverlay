@@ -167,8 +167,12 @@ internal sealed class Settings
         FontIdType = defaults.FontIdType;
         FontIdJson = defaults.FontIdJson;
     }
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? DisplayLanguage { get; set; }
+
     public void Normalize()
     {
+        DisplayLanguage = PluginText.Normalize(DisplayLanguage);
         if (!Enum.IsDefined(UiStyle)) UiStyle = OverlayUiStyle.Dalamud;
         if (!Enum.IsDefined(AppearanceMode)) AppearanceMode = ChatAppearanceMode.Standard;
         if (!Enum.IsDefined(BackgroundMode)) BackgroundMode = ChatBackgroundMode.Normal;
@@ -211,7 +215,7 @@ internal sealed class Settings
         {
             if (tab.Id == "all" && tab.Name == "すべて") tab.Name = "タブ1";
             if (string.IsNullOrWhiteSpace(tab.Id) || !ids.Add(tab.Id)) { tab.Id = Guid.NewGuid().ToString("N"); ids.Add(tab.Id); }
-            tab.Name = string.IsNullOrWhiteSpace(tab.Name) ? "チャット" : tab.Name[..Math.Min(48, tab.Name.Length)];
+            tab.Name = string.IsNullOrWhiteSpace(tab.Name) ? PluginText.Get("Chat") : tab.Name[..Math.Min(48, tab.Name.Length)];
             tab.Plugins ??= []; tab.Plugins = tab.Plugins.Where(p => !string.IsNullOrWhiteSpace(p)).Distinct().Take(256).ToList();
             tab.GameLogs ??= new(); tab.GameLogs.Normalize();
             tab.ParentWindowId ??= "";
@@ -294,7 +298,7 @@ internal sealed class Settings
 internal sealed class ChatTab
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
-    public string Name { get; set; } = "チャット";
+    public string Name { get; set; } = PluginText.Get("Chat");
     public bool IncludeAll { get; set; }
     public bool IncludeUnknown { get; set; }
     public List<string> Plugins { get; set; } = [];

@@ -64,14 +64,14 @@ public sealed partial class Plugin
 
         try
         {
-            if (DrawNativeIcon("PcoNativeChat", FontAwesomeIcon.Comments, "チャット表示/非表示", layout))
+            if (DrawNativeIcon("PcoNativeChat", FontAwesomeIcon.Comments, PluginText.Get("ShowOrHideChat"), layout))
             {
                 var windows = NativeWindows();
                 if (windows.Count > 1) ImGui.OpenPopup(NativeWindowPopup);
                 else if (windows.Count == 1) ToggleNativeWindow(windows[0].Id);
             }
             ImGui.SameLine();
-            if (DrawNativeIcon("PcoNativeConfig", FontAwesomeIcon.Cog, "設定", layout))
+            if (DrawNativeIcon("PcoNativeConfig", FontAwesomeIcon.Cog, PluginText.Get("Settings"), layout))
                 configOpen = !configOpen;
         }
         finally { ImGui.PopStyleVar(); }
@@ -122,7 +122,7 @@ public sealed partial class Plugin
     private List<NativeWindowChoice> NativeWindows()
     {
         var windows = new List<NativeWindowChoice>();
-        if (settings.WindowTabs("main").Any()) windows.Add(new("main", "メイン###native-main", settings.IsWindowVisible("main")));
+        if (settings.WindowTabs("main").Any()) windows.Add(new("main", PluginText.Get("Main"), settings.IsWindowVisible("main")));
         foreach (var tab in settings.Tabs)
             if (tab.Detached) windows.Add(new(tab.Id, tab.Name + "###native-" + tab.Id, settings.IsWindowVisible(tab.Id)));
         return windows;
@@ -134,27 +134,27 @@ public sealed partial class Plugin
     private bool DrawNativeButtonSettings() => SettingsCard("DrawNativeButtonSettings", DrawNativeButtonSettingsBody);
     private bool DrawNativeButtonSettingsBody()
     {
-        UiSection("ショートカット");
-        UiDescription("吹き出し：チャット表示/非表示。複数ウィンドウがある場合は、切り替えるウィンドウを選びます。");
-        UiDescription("歯車：設定。クリックすると設定画面を開く・閉じることができます。");
+        UiSection(PluginText.Get("Shortcuts"));
+        UiDescription(PluginText.Get("SpeechBubbleShowsOrHidesChat"));
+        UiDescription(PluginText.Get("GearOpensOrClosesSettings"));
         var changed = false;
         var show = settings.ShowNativeButtons;
-        if (UiCheckbox("ボタンを表示", ref show)) { settings.ShowNativeButtons = show; changed = true; }
+        if (UiCheckbox(PluginText.Label("ShowButtons"), ref show)) { settings.ShowNativeButtons = show; changed = true; }
         var size = settings.NativeButtonScale * 100;
-        if (UiSlider("ボタンサイズ (%)", ref size, 50, 200)) { settings.NativeButtonScale = size / 100; changed = true; }
+        if (UiSlider(PluginText.Label("ButtonSize"), ref size, 50, 200)) { settings.NativeButtonScale = size / 100; changed = true; }
         var font = (int)MathF.Round(settings.NativeButtonFontSize);
         ImGui.SetNextItemWidth(180);
-        if (UiInputInt("ボタンのアイコンサイズ (px)", ref font, 1, 4)) { settings.NativeButtonFontSize = Math.Clamp(font, 8, 32); changed = true; }
+        if (UiInputInt(PluginText.Label("ButtonIconSizePx"), ref font, 1, 4)) { settings.NativeButtonFontSize = Math.Clamp(font, 8, 32); changed = true; }
         var x = settings.NativeButtonOffsetX;
-        if (NativeOffsetInput("native-offset-x", "横位置調整 (px)", ref x)) { settings.NativeButtonOffsetX = x; changed = true; }
+        if (NativeOffsetInput("native-offset-x", PluginText.Get("HorizontalOffsetPx"), ref x)) { settings.NativeButtonOffsetX = x; changed = true; }
         var y = settings.NativeButtonOffsetY;
-        if (NativeOffsetInput("native-offset-y", "縦位置調整 (px)", ref y)) { settings.NativeButtonOffsetY = y; changed = true; }
-        if (UiButton("ボタン位置を標準に戻す"))
+        if (NativeOffsetInput("native-offset-y", PluginText.Get("VerticalOffsetPx"), ref y)) { settings.NativeButtonOffsetY = y; changed = true; }
+        if (UiButton(PluginText.Label("ResetButtonPositions")))
         {
             settings.NativeButtonOffsetX = settings.NativeButtonOffsetY = 0;
             changed = true;
         }
-        UiDescription("横は＋で右、−で左。縦は＋で下、−で上へ移動します。1px刻みで調整でき、UI倍率に関係なく指定したpx分だけ移動します。");
+        UiDescription(PluginText.Get("PositiveOffsetsMoveRightOrDown"));
         return changed;
     }
     private bool NativeOffsetInput(string id, string label, ref int value)

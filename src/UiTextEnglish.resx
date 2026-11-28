@@ -1,0 +1,799 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="APICompatibilityDebug" xml:space="preserve">
+    <value>API Compatibility (Debug)</value>
+  </data>
+  <data name="AddTab" xml:space="preserve">
+    <value>Add Tab</value>
+  </data>
+  <data name="Alliance" xml:space="preserve">
+    <value>Alliance</value>
+  </data>
+  <data name="AlliancePetsAndCompanions" xml:space="preserve">
+    <value>Alliance pets and companions</value>
+  </data>
+  <data name="AllowChatWindowMovement" xml:space="preserve">
+    <value>Allow chat window movement</value>
+  </data>
+  <data name="AllowChatWindowResizing" xml:space="preserve">
+    <value>Allow chat window resizing</value>
+  </data>
+  <data name="AltDragToMove" xml:space="preserve">
+    <value>Alt-drag to move</value>
+  </data>
+  <data name="Announcements" xml:space="preserve">
+    <value>Announcements</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="AppliesToMainAndDetachedWindows" xml:space="preserve">
+    <value>Applies to main and detached windows. Alt-drag requires movement to be enabled and the window to be unlocked.</value>
+  </data>
+  <data name="AppliesToThePCOFontNegative" xml:space="preserve">
+    <value>Applies to the PCO font. Negative spacing may overlap characters.</value>
+  </data>
+  <data name="ApplySize" xml:space="preserve">
+    <value>Apply Size</value>
+  </data>
+  <data name="ApplyTextSize" xml:space="preserve">
+    <value>Apply Text Size</value>
+  </data>
+  <data name="AutoHideReservesSpaceSoText" xml:space="preserve">
+    <value>Auto-hide reserves space so text stays aligned. The mouse wheel scrolls even when the bar is hidden.</value>
+  </data>
+  <data name="AutomaticHidingWhileNativeChatIs" xml:space="preserve">
+    <value>Automatic hiding while native chat is expanded is unavailable in this game version.</value>
+  </data>
+  <data name="BackgroundBlendMode" xml:space="preserve">
+    <value>Background blend mode</value>
+  </data>
+  <data name="BackgroundColorAndOpacity" xml:space="preserve">
+    <value>Background Color and Opacity</value>
+  </data>
+  <data name="BackgroundEdgesPaddingAndBorder" xml:space="preserve">
+    <value>Background Edges, Padding and Border</value>
+  </data>
+  <data name="BackgroundOpacity" xml:space="preserve">
+    <value>Background opacity (%)</value>
+  </data>
+  <data name="Battle" xml:space="preserve">
+    <value>Battle</value>
+  </data>
+  <data name="BorderColor" xml:space="preserve">
+    <value>Border color</value>
+  </data>
+  <data name="BorderThicknessPx" xml:space="preserve">
+    <value>Border thickness (px)</value>
+  </data>
+  <data name="ButtonIconSizePx" xml:space="preserve">
+    <value>Button icon size (px)</value>
+  </data>
+  <data name="ButtonSize" xml:space="preserve">
+    <value>Button size (%)</value>
+  </data>
+  <data name="CapturePausedAfterARenderingError" xml:space="preserve">
+    <value>Capture paused after a rendering error. Reload the plugin. You can still copy the remaining history.</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="CharacterSpacingAndOutline" xml:space="preserve">
+    <value>Character Spacing and Outline</value>
+  </data>
+  <data name="CharacterSpacingPx" xml:space="preserve">
+    <value>Character spacing (px)</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="ChatAppearance" xml:space="preserve">
+    <value>Chat Appearance</value>
+  </data>
+  <data name="ChatDisplay" xml:space="preserve">
+    <value>Chat Display</value>
+  </data>
+  <data name="ChatFont" xml:space="preserve">
+    <value>Chat font</value>
+  </data>
+  <data name="ChatPreviewABCAbc" xml:space="preserve">
+    <value>[23:34] Chat preview ABC abc 0123</value>
+  </data>
+  <data name="ChatSideButtons" xml:space="preserve">
+    <value>Chat Side Buttons</value>
+  </data>
+  <data name="ChooseFont" xml:space="preserve">
+    <value>Choose Font</value>
+  </data>
+  <data name="ClearAll" xml:space="preserve">
+    <value>Clear All###all-game-filters-off</value>
+  </data>
+  <data name="ClearHistory" xml:space="preserve">
+    <value>Clear History</value>
+  </data>
+  <data name="ClearThisList" xml:space="preserve">
+    <value>Clear This List</value>
+  </data>
+  <data name="ClickDalamudLinksOrMapCoordinates" xml:space="preserve">
+    <value>Click Dalamud links or map coordinates to open them. Item, player and URL clicks are unavailable. Game logs follow capture settings and tab filters.</value>
+  </data>
+  <data name="ClickToOpenSettings" xml:space="preserve">
+    <value>Click to open settings</value>
+  </data>
+  <data name="ConfigureThisTab" xml:space="preserve">
+    <value>Configure This Tab</value>
+  </data>
+  <data name="Controls" xml:space="preserve">
+    <value>Controls</value>
+  </data>
+  <data name="CopyAllHistory" xml:space="preserve">
+    <value>Copy All History</value>
+  </data>
+  <data name="CopyAutomaticallyAfterDragging" xml:space="preserve">
+    <value>Copy automatically after dragging</value>
+  </data>
+  <data name="CopyGameLogs" xml:space="preserve">
+    <value>Copy game logs</value>
+  </data>
+  <data name="CopyRemainingHistory" xml:space="preserve">
+    <value>Copy Remaining History</value>
+  </data>
+  <data name="CopySelectedText" xml:space="preserve">
+    <value>Copy Selected Text</value>
+  </data>
+  <data name="CopyThisMessage" xml:space="preserve">
+    <value>Copy This Message</value>
+  </data>
+  <data name="CopyingSelectedGameLogs" xml:space="preserve">
+    <value>Copying selected game logs.</value>
+  </data>
+  <data name="CornerRadiusPx" xml:space="preserve">
+    <value>Corner radius (px)</value>
+  </data>
+  <data name="CouldNotChangeTheFont" xml:space="preserve">
+    <value>Could not change the font.</value>
+  </data>
+  <data name="CouldNotLoadGameLogFilters" xml:space="preserve">
+    <value>Could not load game log filters.</value>
+  </data>
+  <data name="CouldNotLoadSettingsStartedWith" xml:space="preserve">
+    <value>Could not load settings. Started with defaults.</value>
+  </data>
+  <data name="CouldNotLoadTheFontUsing" xml:space="preserve">
+    <value>Could not load the font. Using the Dalamud default.</value>
+  </data>
+  <data name="CouldNotOpenTheLinkSee" xml:space="preserve">
+    <value>Could not open the link. See the Dalamud log for details.</value>
+  </data>
+  <data name="CouldNotOpenTheMap" xml:space="preserve">
+    <value>Could not open the map.</value>
+  </data>
+  <data name="CouldNotRestoreTheFontUsing" xml:space="preserve">
+    <value>Could not restore the font. Using the Dalamud default.</value>
+  </data>
+  <data name="CouldNotSaveSettings" xml:space="preserve">
+    <value>Could not save settings.</value>
+  </data>
+  <data name="CouldNotSubscribeToChatEvents" xml:space="preserve">
+    <value>Could not subscribe to chat events. Reload the plugin.</value>
+  </data>
+  <data name="CtrlCClearsTheSelectionAnd" xml:space="preserve">
+    <value>Ctrl+C clears the selection and focus after copying. Right-click and automatic copy remain available if Ctrl+C is off.</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="CustomizePaddingAndBorder" xml:space="preserve">
+    <value>Customize padding and border</value>
+  </data>
+  <data name="DalamudDefault" xml:space="preserve">
+    <value>Dalamud Default</value>
+  </data>
+  <data name="DefaultColorUnavailableFor" xml:space="preserve">
+    <value>Default color unavailable for: </value>
+  </data>
+  <data name="DefaultStandardStyle" xml:space="preserve">
+    <value>Default (standard style)</value>
+  </data>
+  <data name="DeleteThisTab" xml:space="preserve">
+    <value>Delete This Tab</value>
+  </data>
+  <data name="DetachToWindow" xml:space="preserve">
+    <value>Detach to Window</value>
+  </data>
+  <data name="DetachedWindows" xml:space="preserve">
+    <value>Detached Windows</value>
+  </data>
+  <data name="Diagnostics" xml:space="preserve">
+    <value>Diagnostics</value>
+  </data>
+  <data name="DisplaySupportedPluginToastsInPCO" xml:space="preserve">
+    <value>Display supported plugin toasts in PCO</value>
+  </data>
+  <data name="DisplaysTheGameSItemDetails" xml:space="preserve">
+    <value>Displays the game's item details for item links, including HQ and key items.</value>
+  </data>
+  <data name="DragTheTitleBarOrA" xml:space="preserve">
+    <value>Drag the title bar or a tab to move the window. When Alt-drag is enabled, you can Alt-drag the log even with click-through on.</value>
+  </data>
+  <data name="EdgeBlurWidthPx" xml:space="preserve">
+    <value>Edge blur width (px)</value>
+  </data>
+  <data name="EnableClickThroughForTheFirst" xml:space="preserve">
+    <value>Enable click-through for the first window</value>
+  </data>
+  <data name="EnableClickThroughForThisWindow" xml:space="preserve">
+    <value>Enable click-through for this window</value>
+  </data>
+  <data name="EnableCopyGameLogsUnderGeneral" xml:space="preserve">
+    <value>Enable Copy Game Logs under General to capture the categories selected here.</value>
+  </data>
+  <data name="EngagedEnemies" xml:space="preserve">
+    <value>Engaged enemies</value>
+  </data>
+  <data name="ExpandUnlockAndDisableClickThrough" xml:space="preserve">
+    <value>Expand, Unlock and Disable Click-through</value>
+  </data>
+  <data name="ExpandUnlockAndDisableClickThrough2" xml:space="preserve">
+    <value>Expand, Unlock and Disable Click-through</value>
+  </data>
+  <data name="FollowsDalamudSSettingsWhenThe" xml:space="preserve">
+    <value>Follows Dalamud's settings when the game UI is hidden or in Group Pose. Capture continues while the window is hidden.</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>Font: </value>
+  </data>
+  <data name="FontAndMessageSpacing" xml:space="preserve">
+    <value>Font and Message Spacing</value>
+  </data>
+  <data name="FriendlyNPCs" xml:space="preserve">
+    <value>Friendly NPCs</value>
+  </data>
+  <data name="GameLink" xml:space="preserve">
+    <value>Game link</value>
+  </data>
+  <data name="GameLinkNameUnavailable" xml:space="preserve">
+    <value>Game link (name unavailable)</value>
+  </data>
+  <data name="GameLogCopying" xml:space="preserve">
+    <value>Game log copying: </value>
+  </data>
+  <data name="GameLogHistoryLimit" xml:space="preserve">
+    <value>Game log history limit (10–1000)</value>
+  </data>
+  <data name="GameLogs" xml:space="preserve">
+    <value>Game Logs</value>
+  </data>
+  <data name="GameLogsCopiedFailed" xml:space="preserve">
+    <value>Game logs copied: {0} / Failed: {1}</value>
+  </data>
+  <data name="GearOpensOrClosesSettings" xml:space="preserve">
+    <value>Gear: opens or closes settings.</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="HeightPx" xml:space="preserve">
+    <value>Height (px)</value>
+  </data>
+  <data name="HideDuringCutscenes" xml:space="preserve">
+    <value>Hide during cutscenes</value>
+  </data>
+  <data name="HideTabBar" xml:space="preserve">
+    <value>Hide Tab Bar</value>
+  </data>
+  <data name="HideWhenChatIsExpanded" xml:space="preserve">
+    <value>Hide when chat is expanded: </value>
+  </data>
+  <data name="HideWhileLoggedOut" xml:space="preserve">
+    <value>Hide while logged out</value>
+  </data>
+  <data name="HideWhileNativeChatIsExpanded" xml:space="preserve">
+    <value>Hide while native chat is expanded</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="HistoryEvictedTestLinkClicks" xml:space="preserve">
+    <value>History: {0} / Evicted: {1} / Test link clicks: {2}</value>
+  </data>
+  <data name="HistoryStorageAndCopying" xml:space="preserve">
+    <value>History Storage and Copying</value>
+  </data>
+  <data name="HoldShiftCtrlAndClick" xml:space="preserve">
+    <value>Hold Shift+Ctrl and click</value>
+  </data>
+  <data name="HorizontalOffsetPx" xml:space="preserve">
+    <value>Horizontal offset (px)</value>
+  </data>
+  <data name="HorizontalPaddingPx" xml:space="preserve">
+    <value>Horizontal padding (px)</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="JumpToBottom" xml:space="preserve">
+    <value>Jump to Bottom</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="LineSpacingAdjustmentPx" xml:space="preserve">
+    <value>Line spacing adjustment (px)</value>
+  </data>
+  <data name="LinkUnavailable" xml:space="preserve">
+    <value>Link unavailable: {0} / {1}</value>
+  </data>
+  <data name="LinksAndButtons" xml:space="preserve">
+    <value>Links and Buttons</value>
+  </data>
+  <data name="LinksAndTimestamps" xml:space="preserve">
+    <value>Links and Timestamps</value>
+  </data>
+  <data name="LoadedGameLogFilters" xml:space="preserve">
+    <value>Loaded game log filters</value>
+  </data>
+  <data name="LockTheFirstWindow" xml:space="preserve">
+    <value>Lock the first window</value>
+  </data>
+  <data name="LockThisWindow" xml:space="preserve">
+    <value>Lock this window</value>
+  </data>
+  <data name="Main" xml:space="preserve">
+    <value>Main###native-main</value>
+  </data>
+  <data name="Main2" xml:space="preserve">
+    <value>Main</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="Map" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="MessageSpacingPx" xml:space="preserve">
+    <value>Message spacing (px)</value>
+  </data>
+  <data name="MessageTextUsesColorsFromThe" xml:space="preserve">
+    <value>Message text uses colors from the game or the source plugin.</value>
+  </data>
+  <data name="MessagesAlreadyHiddenByAnotherPlugin" xml:space="preserve">
+    <value>Messages already hidden by another plugin are skipped.</value>
+  </data>
+  <data name="MessagesWithMapLinksCanBe" xml:space="preserve">
+    <value>Messages with map links can be enabled independently.</value>
+  </data>
+  <data name="MoveEarlier" xml:space="preserve">
+    <value>Move Earlier</value>
+  </data>
+  <data name="MoveLater" xml:space="preserve">
+    <value>Move Later</value>
+  </data>
+  <data name="MoveTabToAnotherWindow" xml:space="preserve">
+    <value>Move Tab to Another Window</value>
+  </data>
+  <data name="MultiplyBlack" xml:space="preserve">
+    <value>Multiply (Black)</value>
+  </data>
+  <data name="NameUnavailable" xml:space="preserve">
+    <value> (name unavailable)</value>
+  </data>
+  <data name="NativeItemTooltips" xml:space="preserve">
+    <value>Native item tooltips: </value>
+  </data>
+  <data name="NoMatchingLogFilterEntries" xml:space="preserve">
+    <value>No matching LogFilter entries.</value>
+  </data>
+  <data name="NoSelection" xml:space="preserve">
+    <value>No selection</value>
+  </data>
+  <data name="NormalBaseBackgroundColor" xml:space="preserve">
+    <value>Normal (base background color)</value>
+  </data>
+  <data name="NormalDrawsTheBaseBackgroundColor" xml:space="preserve">
+    <value>Normal draws the base background color. Multiply (Black) darkens what is behind the window. Both modes retain your settings.</value>
+  </data>
+  <data name="OffInSettings" xml:space="preserve">
+    <value>Off in settings</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>Open Settings</value>
+  </data>
+  <data name="OtherPetsAndCompanions" xml:space="preserve">
+    <value>Other pets and companions</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>Others</value>
+  </data>
+  <data name="OutlineColor" xml:space="preserve">
+    <value>Outline color</value>
+  </data>
+  <data name="OutlineStrength" xml:space="preserve">
+    <value>Outline strength</value>
+  </data>
+  <data name="OutlineText" xml:space="preserve">
+    <value>Outline text</value>
+  </data>
+  <data name="PCODrawsSupportedPluginToastsOther" xml:space="preserve">
+    <value>PCO draws supported plugin toasts. Other toasts still use the normal game display.</value>
+  </data>
+  <data name="PCOToastA" xml:space="preserve">
+    <value>PCO Toast A</value>
+  </data>
+  <data name="PCOToastB" xml:space="preserve">
+    <value>PCO Toast B</value>
+  </data>
+  <data name="PCOToastTest" xml:space="preserve">
+    <value>PCO Toast Test</value>
+  </data>
+  <data name="ParentWindow" xml:space="preserve">
+    <value>Parent window</value>
+  </data>
+  <data name="Party" xml:space="preserve">
+    <value>Party</value>
+  </data>
+  <data name="PartyPetsAndCompanions" xml:space="preserve">
+    <value>Party pets and companions</value>
+  </data>
+  <data name="PausedAfterARenderingErrorReload" xml:space="preserve">
+    <value>Paused after a rendering error. Reload the plugin.</value>
+  </data>
+  <data name="PlaceOnTheLeft" xml:space="preserve">
+    <value>Place on the left</value>
+  </data>
+  <data name="Player" xml:space="preserve">
+    <value>Player</value>
+  </data>
+  <data name="PluginChatOverlaySettings" xml:space="preserve">
+    <value>Plugin Chat Overlay Settings###PluginChatOverlay.Config</value>
+  </data>
+  <data name="PluginChatOverlaySettings2" xml:space="preserve">
+    <value>Plugin Chat Overlay Settings</value>
+  </data>
+  <data name="PluginLink" xml:space="preserve">
+    <value>Plugin link</value>
+  </data>
+  <data name="PluginMessageHistoryLimit" xml:space="preserve">
+    <value>Plugin message history limit (10–1000)</value>
+  </data>
+  <data name="PluginMessageSeparationAndGameLog" xml:space="preserve">
+    <value>Plugin message separation and game log copying default to off.</value>
+  </data>
+  <data name="PluginMessages" xml:space="preserve">
+    <value>Plugin messages: </value>
+  </data>
+  <data name="PluginMessages2" xml:space="preserve">
+    <value>Plugin Messages</value>
+  </data>
+  <data name="PluginsToShowSelectAny" xml:space="preserve">
+    <value>Plugins to show (select any)</value>
+  </data>
+  <data name="PositiveOffsetsMoveRightOrDown" xml:space="preserve">
+    <value>Positive offsets move right or down. Negative offsets move left or up. Each step is 1 px, independent of UI scale.</value>
+  </data>
+  <data name="PxAppliesToMessageTextAnd" xml:space="preserve">
+    <value>10–36 px. Applies to message text and timestamps.</value>
+  </data>
+  <data name="QueueMatchesCapturedSkippedFailed" xml:space="preserve">
+    <value>Queue matches: {0} / Captured: {1} / Skipped: {2} / Failed: {3}</value>
+  </data>
+  <data name="RenderingFailedReloadThePlugin" xml:space="preserve">
+    <value>Rendering failed. Reload the plugin.</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="ResetAllWindowPositionsAndSizes" xml:space="preserve">
+    <value>Reset All Window Positions and Sizes</value>
+  </data>
+  <data name="ResetBackgroundColor" xml:space="preserve">
+    <value>Reset Background Color</value>
+  </data>
+  <data name="ResetButtonPositions" xml:space="preserve">
+    <value>Reset Button Positions</value>
+  </data>
+  <data name="ResetLayout" xml:space="preserve">
+    <value>Reset Layout</value>
+  </data>
+  <data name="ResetLineSpacing" xml:space="preserve">
+    <value>Reset Line Spacing</value>
+  </data>
+  <data name="ResetMessageSpacing" xml:space="preserve">
+    <value>Reset Message Spacing</value>
+  </data>
+  <data name="ResetPaddingAndBorder" xml:space="preserve">
+    <value>Reset Padding and Border</value>
+  </data>
+  <data name="ResetScrollbarPositionAndExtensions" xml:space="preserve">
+    <value>Reset Scrollbar Position and Extensions</value>
+  </data>
+  <data name="ResetToDefaultFont" xml:space="preserve">
+    <value>Reset to Default Font</value>
+  </data>
+  <data name="ResetToWhite" xml:space="preserve">
+    <value>Reset to White</value>
+  </data>
+  <data name="Scrollbar" xml:space="preserve">
+    <value>Scrollbar</value>
+  </data>
+  <data name="ScrollbarBottomExtensionPx" xml:space="preserve">
+    <value>Scrollbar bottom extension (px)</value>
+  </data>
+  <data name="ScrollbarColor" xml:space="preserve">
+    <value>Scrollbar color</value>
+  </data>
+  <data name="ScrollbarGlowColor" xml:space="preserve">
+    <value>Scrollbar glow color</value>
+  </data>
+  <data name="ScrollbarGlowSpreadPx" xml:space="preserve">
+    <value>Scrollbar glow spread (px)</value>
+  </data>
+  <data name="ScrollbarOpacity" xml:space="preserve">
+    <value>Scrollbar opacity (%)</value>
+  </data>
+  <data name="ScrollbarTopExtensionPx" xml:space="preserve">
+    <value>Scrollbar top extension (px)</value>
+  </data>
+  <data name="ScrollbarWidthPx" xml:space="preserve">
+    <value>Scrollbar width (px)</value>
+  </data>
+  <data name="ScrollbarXOffsetFromLeftPx" xml:space="preserve">
+    <value>Scrollbar X offset from left (px)</value>
+  </data>
+  <data name="SecondSettingsLink" xml:space="preserve">
+    <value>Second settings link</value>
+  </data>
+  <data name="SelectAGameOrSystemFont" xml:space="preserve">
+    <value>Select a game or system font in Dalamud's font picker. Check the characters you use in the preview.</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Select All###all-game-filters-on</value>
+  </data>
+  <data name="SelectThisList" xml:space="preserve">
+    <value>Select This List</value>
+  </data>
+  <data name="SelectedLogsAreCopiedTheGame" xml:space="preserve">
+    <value>Selected logs are copied. The game's own logs and filters are preserved.</value>
+  </data>
+  <data name="SelectionAndCopying" xml:space="preserve">
+    <value>Selection and Copying</value>
+  </data>
+  <data name="Self" xml:space="preserve">
+    <value>Self</value>
+  </data>
+  <data name="SeparatePluginMessages" xml:space="preserve">
+    <value>Separate plugin messages</value>
+  </data>
+  <data name="SeparatedAddedMessagesFromLootLogs" xml:space="preserve">
+    <value>Separated {0} added messages from loot logs. The original loot messages remain in native chat.</value>
+  </data>
+  <data name="SetBorderThicknessToToHide" xml:space="preserve">
+    <value>Set border thickness to 0 to hide the border.</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="ShowAllPlugins" xml:space="preserve">
+    <value>Show all plugins</value>
+  </data>
+  <data name="ShowButtons" xml:space="preserve">
+    <value>Show buttons</value>
+  </data>
+  <data name="ShowChatTabBar" xml:space="preserve">
+    <value>Show chat tab bar</value>
+  </data>
+  <data name="ShowChatTitleBar" xml:space="preserve">
+    <value>Show chat title bar</value>
+  </data>
+  <data name="ShowChatWindow" xml:space="preserve">
+    <value>Show chat window</value>
+  </data>
+  <data name="ShowGameLogsOnThisTab" xml:space="preserve">
+    <value>Show game logs on this tab</value>
+  </data>
+  <data name="ShowInASeparateWindow" xml:space="preserve">
+    <value>Show in a separate window</value>
+  </data>
+  <data name="ShowItemDetailsOnHover" xml:space="preserve">
+    <value>Show item details on hover</value>
+  </data>
+  <data name="ShowMessagesFromUnidentifiedPlugins" xml:space="preserve">
+    <value>Show messages from unidentified plugins</value>
+  </data>
+  <data name="ShowMessagesWithMapLinks" xml:space="preserve">
+    <value>Show messages with map links</value>
+  </data>
+  <data name="ShowOnlyWhileScrollingOrHovering" xml:space="preserve">
+    <value>Show only while scrolling or hovering</value>
+  </data>
+  <data name="ShowOrHideChat" xml:space="preserve">
+    <value>Show or Hide Chat</value>
+  </data>
+  <data name="ShowScrollbar" xml:space="preserve">
+    <value>Show scrollbar</value>
+  </data>
+  <data name="ShowScrollbarGlow" xml:space="preserve">
+    <value>Show scrollbar glow</value>
+  </data>
+  <data name="ShowTabBar" xml:space="preserve">
+    <value>Show Tab Bar</value>
+  </data>
+  <data name="ShowThisWindow" xml:space="preserve">
+    <value>Show this window</value>
+  </data>
+  <data name="ShowTimestamps" xml:space="preserve">
+    <value>Show timestamps</value>
+  </data>
+  <data name="ShowsCopiesInPCOWhileKeeping" xml:space="preserve">
+    <value>Shows copies in PCO while keeping the original game log. Select what to show under Tabs.</value>
+  </data>
+  <data name="SingleMessageCopyIsAvailableFrom" xml:space="preserve">
+    <value>. Single-message copy is available from the context menu.</value>
+  </data>
+  <data name="SizeLockAndClickThroughFollow" xml:space="preserve">
+    <value>Size, lock and click-through follow the parent window.</value>
+  </data>
+  <data name="SnapDistancePx" xml:space="preserve">
+    <value>Snap distance (px)</value>
+  </data>
+  <data name="SnapToScreenEdgesAndOther" xml:space="preserve">
+    <value>Snap to screen edges and other chat windows</value>
+  </data>
+  <data name="Snapping" xml:space="preserve">
+    <value>Snapping</value>
+  </data>
+  <data name="SoftenBackgroundEdges" xml:space="preserve">
+    <value>Soften background edges</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="SpaceBetweenMessagesInCustomMode" xml:space="preserve">
+    <value>Space between messages in Custom mode.</value>
+  </data>
+  <data name="SpeechBubbleShowsOrHidesChat" xml:space="preserve">
+    <value>Speech bubble: shows or hides chat. If several windows exist, choose which window to toggle.</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="SwitchTab" xml:space="preserve">
+    <value>Switch Tab</value>
+  </data>
+  <data name="SwitchesTheSettingsUIAndDefault" xml:space="preserve">
+    <value>Switches the settings UI and default style. Custom chat appearance is kept. The default is the Dalamud UI.</value>
+  </data>
+  <data name="SwitchingRetainsYourSettings" xml:space="preserve">
+    <value>Switching retains your settings.</value>
+  </data>
+  <data name="TabName" xml:space="preserve">
+    <value>Tab name</value>
+  </data>
+  <data name="TabOrder" xml:space="preserve">
+    <value>Tab Order</value>
+  </data>
+  <data name="TabToEdit" xml:space="preserve">
+    <value>Tab to edit</value>
+  </data>
+  <data name="Tabs" xml:space="preserve">
+    <value>Tabs</value>
+  </data>
+  <data name="TestToast" xml:space="preserve">
+    <value>Test Toast</value>
+  </data>
+  <data name="TestToasts" xml:space="preserve">
+    <value>Test Toasts</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="TextAndFonts" xml:space="preserve">
+    <value>Text and Fonts</value>
+  </data>
+  <data name="TextSelection" xml:space="preserve">
+    <value>Text selection: </value>
+  </data>
+  <data name="TextSizePx" xml:space="preserve">
+    <value>Text size (px)</value>
+  </data>
+  <data name="TheLeftEdgeIsAPositive" xml:space="preserve">
+    <value>The left edge is 0. A positive value extends the ends and a negative value shortens them in 1 px steps, within the window. Hiding the bar retains your settings.</value>
+  </data>
+  <data name="TheseControlsAreAvailableInCustom" xml:space="preserve">
+    <value>These controls are available in Custom mode. Switching modes retains your settings.</value>
+  </data>
+  <data name="ThisLinkCannotBeClickedHere" xml:space="preserve">
+    <value>This link cannot be clicked here. Hover over an item link to see its details.</value>
+  </data>
+  <data name="TimestampColor" xml:space="preserve">
+    <value>Timestamp color</value>
+  </data>
+  <data name="TimestampFormat" xml:space="preserve">
+    <value>Timestamp format</value>
+  </data>
+  <data name="ToPxNegativeValuesTightenSpacing" xml:space="preserve">
+    <value>{0} to 24 px. Negative values tighten spacing and can overlap text. Positive values add space. The default is 0.</value>
+  </data>
+  <data name="ToastNotifications" xml:space="preserve">
+    <value>Toast Notifications</value>
+  </data>
+  <data name="Toasts" xml:space="preserve">
+    <value>Toasts: </value>
+  </data>
+  <data name="TravelMessagesSeparated" xml:space="preserve">
+    <value>Travel messages separated: {0}</value>
+  </data>
+  <data name="UIAppearance" xml:space="preserve">
+    <value>UI Appearance</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>Unavailable: </value>
+  </data>
+  <data name="UnavailableCouldNotIdentifyTheCapture" xml:space="preserve">
+    <value>Unavailable: could not identify the capture source.</value>
+  </data>
+  <data name="UnengagedEnemies" xml:space="preserve">
+    <value>Unengaged enemies</value>
+  </data>
+  <data name="UseCtrlCToCopySelected" xml:space="preserve">
+    <value>Use Ctrl+C to copy selected text</value>
+  </data>
+  <data name="UseWindowsToDetachTabsOr" xml:space="preserve">
+    <value>Use Windows to detach tabs or set their window and size. You can also detach a tab from its context menu.</value>
+  </data>
+  <data name="UsesTheSelectedUISDefault" xml:space="preserve">
+    <value>Uses the selected UI's default appearance.</value>
+  </data>
+  <data name="UsesYourCustomAppearanceWithEither" xml:space="preserve">
+    <value>Uses your custom appearance with either UI.</value>
+  </data>
+  <data name="VerticalOffsetPx" xml:space="preserve">
+    <value>Vertical offset (px)</value>
+  </data>
+  <data name="VerticalPaddingPx" xml:space="preserve">
+    <value>Vertical padding (px)</value>
+  </data>
+  <data name="WaitingForLogFiltersOnAn" xml:space="preserve">
+    <value>Waiting for log filters on an enabled tab.</value>
+  </data>
+  <data name="WidthPx" xml:space="preserve">
+    <value>Width (px)</value>
+  </data>
+  <data name="WidthPxHeightPxIncludingTitle" xml:space="preserve">
+    <value>Width 250–4000 px, height 180–3000 px, including title and tabs. The position stays the same.</value>
+  </data>
+  <data name="WindowControls" xml:space="preserve">
+    <value>Window Controls</value>
+  </data>
+  <data name="WindowDisplay" xml:space="preserve">
+    <value>Window Display</value>
+  </data>
+  <data name="Windows" xml:space="preserve">
+    <value>Windows</value>
+  </data>
+  <data name="WithBothBarsOffOnlyThe" xml:space="preserve">
+    <value>With both bars off, only the log is visible. Right-click the log to switch tabs or show the tab bar.</value>
+  </data>
+  <data name="YourPetsAndCompanions" xml:space="preserve">
+    <value>Your pets and companions</value>
+  </data>
+  <data name="TabNumber" xml:space="preserve"><value>Tab {0}</value></data>
+</root>

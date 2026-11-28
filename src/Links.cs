@@ -53,24 +53,24 @@ internal sealed class Links(IChatGui chat, IGameGui game, IPluginLog log, IFrame
                         handler(link.CommandId, linkText);
                         Notice = "";
                     }
-                    else Report(linkText, $"リンクは利用できません: {link.Plugin} / {link.CommandId}");
+                    else Report(linkText, PluginText.Format("LinkUnavailable", link.Plugin, link.CommandId));
                     break;
                 case MapLinkPayload map:
                     if (game.OpenMapWithMapLink(map)) Notice = "";
-                    else Report(linkText, "マップを開けませんでした。");
+                    else Report(linkText, PluginText.Get("CouldNotOpenTheMap"));
                     break;
                 default:
-                    Report(linkText, "このリンクのクリック操作は未対応です。アイテムの詳細はホバーで表示できます。");
+                    Report(linkText, PluginText.Get("ThisLinkCannotBeClickedHere"));
                     break;
             }
         }
-        catch (Exception ex) { Report(linkText, "リンク処理に失敗しました。詳細はDalamudログを確認してください。"); log.Error(ex, "Overlay link failed"); }
+        catch (Exception ex) { Report(linkText, PluginText.Get("CouldNotOpenTheLinkSee")); log.Error(ex, "Overlay link failed"); }
     }
     private void Report(SeString? link, string reason)
     {
         string description;
         try { description = Describe(link); }
-        catch { description = "ゲームリンク（名前を取得できません）"; }
+        catch { description = PluginText.Get("GameLinkNameUnavailable"); }
         Notice = description + ": " + reason;
         // Normal chat routing applies: separation ON sends this plain-text notice to PCO.
         // Never re-emit the clickable payload, and never report on per-frame hover retries.
@@ -81,14 +81,14 @@ internal sealed class Links(IChatGui chat, IGameGui game, IPluginLog log, IFrame
     {
         var kind = link?.Payloads.FirstOrDefault() switch
         {
-            ItemPayload => "アイテム",
-            PlayerPayload => "プレイヤー",
-            MapLinkPayload => "マップ",
-            DalamudLinkPayload => "プラグインリンク",
-            _ => "ゲームリンク",
+            ItemPayload => PluginText.Get("Item"),
+            PlayerPayload => PluginText.Get("Player"),
+            MapLinkPayload => PluginText.Get("Map"),
+            DalamudLinkPayload => PluginText.Get("PluginLink"),
+            _ => PluginText.Get("GameLink"),
         };
         var label = new string((link?.TextValue ?? "").Where(c => !char.IsControl(c)).Take(160).ToArray()).Trim();
-        return label.Length == 0 ? kind + "（名前を取得できません）" : kind + "「" + label + "」";
+        return label.Length == 0 ? kind + PluginText.Get("NameUnavailable") : kind + "「" + label + "」";
     }
     internal static SeString Envelope(byte[] bytes, int offset)
     {

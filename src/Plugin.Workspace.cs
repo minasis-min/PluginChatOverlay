@@ -4,15 +4,18 @@ using MinasisUI.Workspace;
 namespace PluginChatOverlay;
 public sealed partial class Plugin
 {
-    private static WorkspaceUi CreateWorkspace(WorkspacePreferences? preferences = null) => new(new("PluginChatOverlay.Config.Workspace", "Plugin Chat Overlay 設定", "Plugin Chat Overlay", "1.0.10",
+    private static WorkspaceDefinition CreateWorkspaceDefinition() => new("PluginChatOverlay.Config.Workspace", PluginText.Get("PluginChatOverlaySettings2"), "Plugin Chat Overlay", "1.0.11",
     [
-        new("basic", "基本", FontAwesomeIcon.Cog, []),
-        new("tabs", "タブ", FontAwesomeIcon.Comments, [new("manage", "管理"), new("plugins", "プラグイン通知"), new("game", "ゲームログ"), new("window", "ウィンドウ")]),
-        new("layout", "レイアウト", FontAwesomeIcon.PaintBrush, [new("background", "外観"), new("scroll", "スクロールバー"), new("text", "文字"), new("links", "リンク・ボタン"), new("toasts", "トースト通知"), new("reset", "リセット") { Icon = FontAwesomeIcon.Undo }]),
-        new("interaction", "操作", FontAwesomeIcon.MousePointer, []),
-        new("history", "履歴", FontAwesomeIcon.History, []),
-        new("diagnostics", "診断・共存", FontAwesomeIcon.InfoCircle, []),
-    ]), preferences: preferences);
+        new("basic", PluginText.Get("General"), FontAwesomeIcon.Cog, []),
+        new("tabs", PluginText.Get("Tabs"), FontAwesomeIcon.Comments, [new("manage", PluginText.Get("Manage")), new("plugins", PluginText.Get("PluginMessages2")), new("game", PluginText.Get("GameLogs")), new("window", PluginText.Get("Windows"))]),
+        new("layout", PluginText.Get("Layout"), FontAwesomeIcon.PaintBrush, [new("background", PluginText.Get("Appearance")), new("scroll", PluginText.Get("Scrollbar")), new("text", PluginText.Get("Text")), new("links", PluginText.Get("LinksAndButtons")), new("toasts", PluginText.Get("ToastNotifications")), new("reset", PluginText.Get("Reset")) { Icon = FontAwesomeIcon.Undo }]),
+        new("interaction", PluginText.Get("Controls"), FontAwesomeIcon.MousePointer, []),
+        new("history", PluginText.Get("History"), FontAwesomeIcon.History, []),
+        new("diagnostics", PluginText.Get("Diagnostics"), FontAwesomeIcon.InfoCircle, []),
+    ]);
+    private static WorkspaceUi CreateWorkspace(WorkspacePreferences? preferences = null) =>
+        new(CreateWorkspaceDefinition(), preferences: preferences) { UseEnglish = PluginText.IsEnglish };
+
     private void InitializeWorkspace()
     {
         workspaceControlTheme=ui.Theme;
@@ -20,7 +23,7 @@ public sealed partial class Plugin
         workspaceWindow.ForceMainWindow = false;
         settingsWindows.AddWindow(workspaceWindow);
         workspaceFonts = new(pi);
-        workspace.SidebarAfterNavigation = () => { workspace.Divider(); settingsChanged |= DrawUiStyleSettings(true); };
+
         workspace.Persistence.SaveRequested += request =>
         {
             settings.WorkspacePreferences = request.Preferences; Save();

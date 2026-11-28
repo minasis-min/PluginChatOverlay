@@ -1,6 +1,6 @@
 param([switch]$Distribution)
 . "$PSScriptRoot/Environment.ps1"
-$taskUiVendor = Join-Path $ProjectRoot 'vendor/MinasisUI/1.0.10'
+$taskUiVendor = Join-Path $ProjectRoot 'vendor/MinasisUI/1.0.26'
 $taskUiOrigin = Get-Content -LiteralPath (Join-Path $taskUiVendor 'ADOPTION.json') -Raw | ConvertFrom-Json
 if ((Get-FileHash -LiteralPath (Join-Path $taskUiVendor 'MinasisUI.dll')).Hash -ne $taskUiOrigin.DllSHA256) { throw 'Pinned MinasisUI DLL mismatch' }
 New-Item -ItemType Directory -Force 'artifacts/checks','artifacts/plugin' | Out-Null

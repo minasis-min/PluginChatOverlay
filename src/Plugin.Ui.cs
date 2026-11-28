@@ -19,7 +19,21 @@ public sealed partial class Plugin
     private ChatPopupStyle popupStyle;
     private readonly ChatStyleSnapshot frameUiStyle = new();
     private uint originalChatColor;
-    private static readonly UiChoice[] UiStyles = [new("dalamud", "Dalamud標準"), new("minasis", "MinasisUI")];
+    private static readonly UiChoice[] JapaneseUiStyles = [new("dalamud", "Dalamud標準"), new("minasis", "MinasisUI")];
+    private static readonly UiChoice[] EnglishUiStyles = [new("dalamud", "Dalamud Default"), new("minasis", "MinasisUI")];
+    private static readonly UiChoice[] Languages = [new("en", "English"), new("ja", "日本語")];
+    private bool pendingLanguageChange;
+
+    private bool DrawLanguageSelector()
+    {
+        var selected = PluginText.IsEnglish ? 0 : 1;
+        var changed = minasisFrame ? ui.LanguageSelector(ref selected)
+            : UiDropdown("display-language", PluginText.Get("Language"), ref selected, Languages, 240 * ImGuiHelpers.GlobalScale);
+        if (!changed) return false;
+        settings.DisplayLanguage = Languages[selected].Id;
+        pendingLanguageChange = true;
+        return true;
+    }
 
     // Capture once per frame so changing the selector cannot mix control styles or unbalance stacks.
     private OverlayThemeScope? BeginUiTheme()
@@ -46,23 +60,20 @@ public sealed partial class Plugin
         if (captured)
             geometryDirtyAt = Environment.TickCount64;
     }
-    private bool DrawUiStyleSettings(bool sidebar = false)
+    private bool DrawInterfaceSettings()
     {
-        if (!sidebar) UiSection("UIの外観");
+        UiSection(PluginText.Get("UIAppearance"));
         var selected = (int)settings.UiStyle;
-        var changed = false;
-        changed=UiDropdown("ui-style","UI",ref selected,UiStyles,sidebar ? ImGui.GetContentRegionAvail().X : 240 * ImGuiHelpers.GlobalScale);
+        var changed = UiDropdown("ui-style", "UI", ref selected,
+            PluginText.IsEnglish ? EnglishUiStyles : JapaneseUiStyles, 240 * ImGuiHelpers.GlobalScale);
         if (changed)
         {
             settings.UiStyle = (OverlayUiStyle)selected;
             // Remeasure line heights even when the wrap width happens to stay unchanged.
             InvalidateRowLayouts();
         }
-        if (!sidebar)
-        {
-            UiDescription("設定画面と標準スタイルの外観を切り替えます。カスタムのチャット外観は保持します。既定はDalamud標準です。");
-        }
-        return changed;
+        UiDescription(PluginText.Get("SwitchesTheSettingsUIAndDefault"));
+        return changed | DrawLanguageSelector();
     }
     private bool inSettingsCard, settingsCardHasHeading;
     private Dictionary<string, float>? settingsCardHeights;
@@ -105,7 +116,7 @@ public sealed partial class Plugin
         if(minasisFrame) { ImGui.SetNextItemWidth(width); return ui.Dropdown(id,label,ref selected,choices); }
         ImGui.TextUnformatted(label);
         ImGui.SetNextItemWidth(Math.Min(width,Math.Max(1,ImGui.GetContentRegionAvail().X)));
-        var preview=selected>=0 && selected<choices.Count ? choices[selected].Label : "未選択";
+        var preview=selected>=0 && selected<choices.Count ? choices[selected].Label : PluginText.Get("NoSelection");
         if(!ImGui.BeginCombo("###"+id,preview)) return false;
         var changed=false;
         try
@@ -158,7 +169,7 @@ public sealed partial class Plugin
     {
         if (minasisFrame && workspace != null) return workspace.Flow.GuardedAction(label, label);
         var clicked = ImGui.Button(label);
-        UiTooltip("Ctrl＋Shiftを押しながらクリック");
+        UiTooltip(PluginText.Get("HoldShiftCtrlAndClick"));
         return clicked && ImGui.GetIO().KeyCtrl && ImGui.GetIO().KeyShift;
     }
     private bool UiInputText(string label, ref string value, int maxLength) => minasisFrame

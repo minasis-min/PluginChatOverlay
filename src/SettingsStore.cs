@@ -21,7 +21,7 @@ internal sealed class SettingsStore
             ? Path.Combine(assemblyDirectory, "data", "settings.json") : null;
         return new(Path.Combine(configDirectory, "settings.json"), legacy);
     }
-    public Settings Load()
+    public Settings Load(bool englishDefaults = false)
     {
         // A failed read must never be followed by overwriting the original with defaults.
         saveBlocked = true;
@@ -29,6 +29,7 @@ internal sealed class SettingsStore
         var input = File.Exists(path) ? path : migrate ? legacyPath! : null;
         var settings = input != null ? Parse(File.ReadAllText(input)) : new();
         settings.Normalize();
+        if (input == null && englishDefaults) settings.Tabs[0].Name = "Tab 1";
         saveBlocked = false;
         try { if (migrate) Save(settings); }
         catch { saveBlocked = true; throw; }

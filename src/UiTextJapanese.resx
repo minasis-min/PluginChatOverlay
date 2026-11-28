@@ -1,0 +1,799 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="APICompatibilityDebug" xml:space="preserve">
+    <value>API互換性（Debug）</value>
+  </data>
+  <data name="AddTab" xml:space="preserve">
+    <value>タブを追加</value>
+  </data>
+  <data name="Alliance" xml:space="preserve">
+    <value>アライアンス</value>
+  </data>
+  <data name="AlliancePetsAndCompanions" xml:space="preserve">
+    <value>アライアンスのペット/バディ</value>
+  </data>
+  <data name="AllowChatWindowMovement" xml:space="preserve">
+    <value>チャットの移動を許可</value>
+  </data>
+  <data name="AllowChatWindowResizing" xml:space="preserve">
+    <value>チャットのサイズ変更を許可</value>
+  </data>
+  <data name="AltDragToMove" xml:space="preserve">
+    <value>Alt＋ドラッグで移動</value>
+  </data>
+  <data name="Announcements" xml:space="preserve">
+    <value>アナウンス</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="AppliesToMainAndDetachedWindows" xml:space="preserve">
+    <value>メイン窓と独立窓に適用します。固定中・移動許可OFFではAlt移動も無効です。</value>
+  </data>
+  <data name="AppliesToThePCOFontNegative" xml:space="preserve">
+    <value>文字間はPCO専用のフォントに適用します。マイナス値では文字が重なる場合があります。</value>
+  </data>
+  <data name="ApplySize" xml:space="preserve">
+    <value>サイズを適用</value>
+  </data>
+  <data name="ApplyTextSize" xml:space="preserve">
+    <value>文字サイズを適用</value>
+  </data>
+  <data name="AutoHideReservesSpaceSoText" xml:space="preserve">
+    <value>自動表示でもバーの幅を確保し、行頭位置を揃えます。非表示でもマウスホイールでスクロールできます。</value>
+  </data>
+  <data name="AutomaticHidingWhileNativeChatIs" xml:space="preserve">
+    <value>現在のゲームバージョンでは、チャット拡大中の自動非表示を利用できません。</value>
+  </data>
+  <data name="BackgroundBlendMode" xml:space="preserve">
+    <value>背景の描画方式</value>
+  </data>
+  <data name="BackgroundColorAndOpacity" xml:space="preserve">
+    <value>背景色・透明度</value>
+  </data>
+  <data name="BackgroundEdgesPaddingAndBorder" xml:space="preserve">
+    <value>背景の縁・内側余白・外枠</value>
+  </data>
+  <data name="BackgroundOpacity" xml:space="preserve">
+    <value>背景アルファ (%)</value>
+  </data>
+  <data name="Battle" xml:space="preserve">
+    <value>バトル</value>
+  </data>
+  <data name="BorderColor" xml:space="preserve">
+    <value>外枠の色</value>
+  </data>
+  <data name="BorderThicknessPx" xml:space="preserve">
+    <value>外枠の太さ (px)</value>
+  </data>
+  <data name="ButtonIconSizePx" xml:space="preserve">
+    <value>ボタンのアイコンサイズ (px)</value>
+  </data>
+  <data name="ButtonSize" xml:space="preserve">
+    <value>ボタンサイズ (%)</value>
+  </data>
+  <data name="CapturePausedAfterARenderingError" xml:space="preserve">
+    <value>描画エラー: 分離停止中です。再ロードしてください。残った履歴はコピーで回収できます。</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>分類</value>
+  </data>
+  <data name="CharacterSpacingAndOutline" xml:space="preserve">
+    <value>文字間・縁取り</value>
+  </data>
+  <data name="CharacterSpacingPx" xml:space="preserve">
+    <value>横方向の文字間 (px)</value>
+  </data>
+  <data name="Chat" xml:space="preserve">
+    <value>チャット</value>
+  </data>
+  <data name="ChatAppearance" xml:space="preserve">
+    <value>チャットの外観</value>
+  </data>
+  <data name="ChatDisplay" xml:space="preserve">
+    <value>チャットの表示</value>
+  </data>
+  <data name="ChatFont" xml:space="preserve">
+    <value>チャットのフォント</value>
+  </data>
+  <data name="ChatPreviewABCAbc" xml:space="preserve">
+    <value>[23:34] 日本語チャット ABC abc 0123</value>
+  </data>
+  <data name="ChatSideButtons" xml:space="preserve">
+    <value>チャット横ボタン</value>
+  </data>
+  <data name="ChooseFont" xml:space="preserve">
+    <value>フォントを選択</value>
+  </data>
+  <data name="ClearAll" xml:space="preserve">
+    <value>全項目を解除###all-game-filters-off</value>
+  </data>
+  <data name="ClearHistory" xml:space="preserve">
+    <value>履歴をクリア</value>
+  </data>
+  <data name="ClearThisList" xml:space="preserve">
+    <value>この一覧を解除</value>
+  </data>
+  <data name="ClickDalamudLinksOrMapCoordinates" xml:space="preserve">
+    <value>操作対応: Dalamud登録リンク・マップ座標。アイテム・プレイヤー・URLの操作は未対応。ゲームログはコピー設定とタブのフィルターに従います。</value>
+  </data>
+  <data name="ClickToOpenSettings" xml:space="preserve">
+    <value>クリックして設定を開く</value>
+  </data>
+  <data name="ConfigureThisTab" xml:space="preserve">
+    <value>このタブの設定</value>
+  </data>
+  <data name="Controls" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="CopyAllHistory" xml:space="preserve">
+    <value>履歴全体をコピー</value>
+  </data>
+  <data name="CopyAutomaticallyAfterDragging" xml:space="preserve">
+    <value>ドラッグ選択後に自動コピー</value>
+  </data>
+  <data name="CopyGameLogs" xml:space="preserve">
+    <value>ゲームログをコピー</value>
+  </data>
+  <data name="CopyRemainingHistory" xml:space="preserve">
+    <value>履歴をコピーして回収</value>
+  </data>
+  <data name="CopySelectedText" xml:space="preserve">
+    <value>選択した文章をコピー</value>
+  </data>
+  <data name="CopyThisMessage" xml:space="preserve">
+    <value>このログをコピー</value>
+  </data>
+  <data name="CopyingSelectedGameLogs" xml:space="preserve">
+    <value>有効: 選択したゲームログをコピーします。</value>
+  </data>
+  <data name="CornerRadiusPx" xml:space="preserve">
+    <value>角丸 (px)</value>
+  </data>
+  <data name="CouldNotChangeTheFont" xml:space="preserve">
+    <value>フォントを変更できませんでした。</value>
+  </data>
+  <data name="CouldNotLoadGameLogFilters" xml:space="preserve">
+    <value>ゲームログのフィルターを読み込めませんでした。</value>
+  </data>
+  <data name="CouldNotLoadSettingsStartedWith" xml:space="preserve">
+    <value>設定読込失敗。既定値で起動しました。</value>
+  </data>
+  <data name="CouldNotLoadTheFontUsing" xml:space="preserve">
+    <value>フォント読込失敗。Dalamud標準フォントで表示します。</value>
+  </data>
+  <data name="CouldNotOpenTheLinkSee" xml:space="preserve">
+    <value>リンク処理に失敗しました。詳細はDalamudログを確認してください。</value>
+  </data>
+  <data name="CouldNotOpenTheMap" xml:space="preserve">
+    <value>マップを開けませんでした。</value>
+  </data>
+  <data name="CouldNotRestoreTheFontUsing" xml:space="preserve">
+    <value>フォントを復元できないためDalamud標準フォントを使用します。</value>
+  </data>
+  <data name="CouldNotSaveSettings" xml:space="preserve">
+    <value>設定を保存できませんでした。</value>
+  </data>
+  <data name="CouldNotSubscribeToChatEvents" xml:space="preserve">
+    <value>利用不可: チャットイベントを購読できませんでした。再ロードしてください。</value>
+  </data>
+  <data name="CtrlCClearsTheSelectionAnd" xml:space="preserve">
+    <value>Ctrl+Cでコピーすると、選択とフォーカスを解除します。OFFでも右クリック・自動コピーは利用できます。</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="CustomizePaddingAndBorder" xml:space="preserve">
+    <value>余白・外枠をカスタマイズ</value>
+  </data>
+  <data name="DalamudDefault" xml:space="preserve">
+    <value>Dalamud標準</value>
+  </data>
+  <data name="DefaultColorUnavailableFor" xml:space="preserve">
+    <value>標準色を取得できなかった種別: </value>
+  </data>
+  <data name="DefaultStandardStyle" xml:space="preserve">
+    <value>標準（従来のスタイル）</value>
+  </data>
+  <data name="DeleteThisTab" xml:space="preserve">
+    <value>このタブを削除</value>
+  </data>
+  <data name="DetachToWindow" xml:space="preserve">
+    <value>ウィンドウ化</value>
+  </data>
+  <data name="DetachedWindows" xml:space="preserve">
+    <value>個別ウィンドウ</value>
+  </data>
+  <data name="Diagnostics" xml:space="preserve">
+    <value>診断・共存</value>
+  </data>
+  <data name="DisplaySupportedPluginToastsInPCO" xml:space="preserve">
+    <value>プラグイン由来のトーストをPCOの描画で表示</value>
+  </data>
+  <data name="DisplaysTheGameSItemDetails" xml:space="preserve">
+    <value>アイテムリンクにゲーム標準の詳細を表示します。HQ品・イベントアイテムにも対応。</value>
+  </data>
+  <data name="DragTheTitleBarOrA" xml:space="preserve">
+    <value>タイトル・タブをドラッグして移動します。Alt移動ONなら、Alt＋ログ欄のドラッグでも移動できます（クリック透過中も可）。</value>
+  </data>
+  <data name="EdgeBlurWidthPx" xml:space="preserve">
+    <value>縁のぼかし幅 (px)</value>
+  </data>
+  <data name="EnableClickThroughForTheFirst" xml:space="preserve">
+    <value>最初の窓をクリック透過</value>
+  </data>
+  <data name="EnableClickThroughForThisWindow" xml:space="preserve">
+    <value>このウィンドウをクリック透過</value>
+  </data>
+  <data name="EnableCopyGameLogsUnderGeneral" xml:space="preserve">
+    <value>カテゴリで選んだログの取り込みには「基本」の「ゲームログをコピー」をONにしてください。</value>
+  </data>
+  <data name="EngagedEnemies" xml:space="preserve">
+    <value>交戦状態の敵</value>
+  </data>
+  <data name="ExpandUnlockAndDisableClickThrough" xml:space="preserve">
+    <value>最初の窓の最小化・固定・透過を解除</value>
+  </data>
+  <data name="ExpandUnlockAndDisableClickThrough2" xml:space="preserve">
+    <value>このウィンドウの最小化・固定・透過を解除</value>
+  </data>
+  <data name="FollowsDalamudSSettingsWhenThe" xml:space="preserve">
+    <value>UI非表示・グループポーズ中はDalamudの設定に従います。非表示中もログを取り込みます。</value>
+  </data>
+  <data name="Font" xml:space="preserve">
+    <value>フォント: </value>
+  </data>
+  <data name="FontAndMessageSpacing" xml:space="preserve">
+    <value>フォント・文章の間隔</value>
+  </data>
+  <data name="FriendlyNPCs" xml:space="preserve">
+    <value>友好的なNPC</value>
+  </data>
+  <data name="GameLink" xml:space="preserve">
+    <value>ゲームリンク</value>
+  </data>
+  <data name="GameLinkNameUnavailable" xml:space="preserve">
+    <value>ゲームリンク（名前を取得できません）</value>
+  </data>
+  <data name="GameLogCopying" xml:space="preserve">
+    <value>ゲームログコピー: </value>
+  </data>
+  <data name="GameLogHistoryLimit" xml:space="preserve">
+    <value>ゲームログの履歴件数 (10–1000)</value>
+  </data>
+  <data name="GameLogs" xml:space="preserve">
+    <value>ゲームログ</value>
+  </data>
+  <data name="GameLogsCopiedFailed" xml:space="preserve">
+    <value>ゲームログのコピー {0} / 失敗 {1}</value>
+  </data>
+  <data name="GearOpensOrClosesSettings" xml:space="preserve">
+    <value>歯車：設定。クリックすると設定画面を開く・閉じることができます。</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>基本</value>
+  </data>
+  <data name="HeightPx" xml:space="preserve">
+    <value>高さ (px)</value>
+  </data>
+  <data name="HideDuringCutscenes" xml:space="preserve">
+    <value>カットシーン中は非表示</value>
+  </data>
+  <data name="HideTabBar" xml:space="preserve">
+    <value>タブバーを隠す</value>
+  </data>
+  <data name="HideWhenChatIsExpanded" xml:space="preserve">
+    <value>チャット拡大中の非表示: </value>
+  </data>
+  <data name="HideWhileLoggedOut" xml:space="preserve">
+    <value>ログアウト時非表示</value>
+  </data>
+  <data name="HideWhileNativeChatIsExpanded" xml:space="preserve">
+    <value>ゲームのチャットログ拡大中は非表示</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="HistoryEvictedTestLinkClicks" xml:space="preserve">
+    <value>履歴 {0} / 削除 {1} / テストリンク発火 {2}</value>
+  </data>
+  <data name="HistoryStorageAndCopying" xml:space="preserve">
+    <value>履歴の保持・コピー</value>
+  </data>
+  <data name="HoldShiftCtrlAndClick" xml:space="preserve">
+    <value>Ctrl＋Shiftを押しながらクリック</value>
+  </data>
+  <data name="HorizontalOffsetPx" xml:space="preserve">
+    <value>横位置調整 (px)</value>
+  </data>
+  <data name="HorizontalPaddingPx" xml:space="preserve">
+    <value>内側余白・横 (px)</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>アイテム</value>
+  </data>
+  <data name="JumpToBottom" xml:space="preserve">
+    <value>最下部へ移動</value>
+  </data>
+  <data name="Layout" xml:space="preserve">
+    <value>レイアウト</value>
+  </data>
+  <data name="LineSpacingAdjustmentPx" xml:space="preserve">
+    <value>行の間隔 (調整px)</value>
+  </data>
+  <data name="LinkUnavailable" xml:space="preserve">
+    <value>リンクは利用できません: {0} / {1}</value>
+  </data>
+  <data name="LinksAndButtons" xml:space="preserve">
+    <value>リンク・ボタン</value>
+  </data>
+  <data name="LinksAndTimestamps" xml:space="preserve">
+    <value>リンク・時刻</value>
+  </data>
+  <data name="LoadedGameLogFilters" xml:space="preserve">
+    <value>ゲームのログフィルターを読み込み済み</value>
+  </data>
+  <data name="LockTheFirstWindow" xml:space="preserve">
+    <value>最初の窓を固定（移動・サイズ変更を無効）</value>
+  </data>
+  <data name="LockThisWindow" xml:space="preserve">
+    <value>このウィンドウを固定</value>
+  </data>
+  <data name="Main" xml:space="preserve">
+    <value>メイン###native-main</value>
+  </data>
+  <data name="Main2" xml:space="preserve">
+    <value>メイン</value>
+  </data>
+  <data name="Manage" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Map" xml:space="preserve">
+    <value>マップ</value>
+  </data>
+  <data name="MessageSpacingPx" xml:space="preserve">
+    <value>ログ同士の間隔 (px)</value>
+  </data>
+  <data name="MessageTextUsesColorsFromThe" xml:space="preserve">
+    <value>本文の色はゲーム・出力プラグインの指定に従います。</value>
+  </data>
+  <data name="MessagesAlreadyHiddenByAnotherPlugin" xml:space="preserve">
+    <value>他プラグインが先に非表示にしたログは捕捉しません。</value>
+  </data>
+  <data name="MessagesWithMapLinksCanBe" xml:space="preserve">
+    <value>マップリンク付きの発言は、ゲームログの表示とは別に選べます。</value>
+  </data>
+  <data name="MoveEarlier" xml:space="preserve">
+    <value>前へ</value>
+  </data>
+  <data name="MoveLater" xml:space="preserve">
+    <value>後ろへ</value>
+  </data>
+  <data name="MoveTabToAnotherWindow" xml:space="preserve">
+    <value>他のウィンドウにタブとしてまとめる</value>
+  </data>
+  <data name="MultiplyBlack" xml:space="preserve">
+    <value>乗算（黒）</value>
+  </data>
+  <data name="NameUnavailable" xml:space="preserve">
+    <value>（名前を取得できません）</value>
+  </data>
+  <data name="NativeItemTooltips" xml:space="preserve">
+    <value>ネイティブツールチップ: </value>
+  </data>
+  <data name="NoMatchingLogFilterEntries" xml:space="preserve">
+    <value>LogFilterに対応項目がありません。</value>
+  </data>
+  <data name="NoSelection" xml:space="preserve">
+    <value>未選択</value>
+  </data>
+  <data name="NormalBaseBackgroundColor" xml:space="preserve">
+    <value>通常（基準の背景色）</value>
+  </data>
+  <data name="NormalDrawsTheBaseBackgroundColor" xml:space="preserve">
+    <value>通常は基準の背景色を重ね、乗算（黒）は背後を暗くします。切り替えても編集値は保持します。</value>
+  </data>
+  <data name="OffInSettings" xml:space="preserve">
+    <value>OFF（設定で無効）</value>
+  </data>
+  <data name="OpenSettings" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="OtherPetsAndCompanions" xml:space="preserve">
+    <value>他人のペット/バディ</value>
+  </data>
+  <data name="Others" xml:space="preserve">
+    <value>他人</value>
+  </data>
+  <data name="OutlineColor" xml:space="preserve">
+    <value>縁取りの色</value>
+  </data>
+  <data name="OutlineStrength" xml:space="preserve">
+    <value>縁取りの強さ</value>
+  </data>
+  <data name="OutlineText" xml:space="preserve">
+    <value>文字に縁取りを付ける</value>
+  </data>
+  <data name="PCODrawsSupportedPluginToastsOther" xml:space="preserve">
+    <value>対応するプラグイン由来のトースト通知をPCOが表示します。未対応の通知、ネイティブ由来の通知は通常通り表示されます。</value>
+  </data>
+  <data name="PCOToastA" xml:space="preserve">
+    <value>PCO 通知A</value>
+  </data>
+  <data name="PCOToastB" xml:space="preserve">
+    <value>PCO 通知B</value>
+  </data>
+  <data name="PCOToastTest" xml:space="preserve">
+    <value>PCO トースト表示テスト</value>
+  </data>
+  <data name="ParentWindow" xml:space="preserve">
+    <value>所属ウィンドウ</value>
+  </data>
+  <data name="Party" xml:space="preserve">
+    <value>パーティ</value>
+  </data>
+  <data name="PartyPetsAndCompanions" xml:space="preserve">
+    <value>パーティのペット/バディ</value>
+  </data>
+  <data name="PausedAfterARenderingErrorReload" xml:space="preserve">
+    <value>停止中: 描画エラーが発生しています。再ロードしてください。</value>
+  </data>
+  <data name="PlaceOnTheLeft" xml:space="preserve">
+    <value>左側に配置</value>
+  </data>
+  <data name="Player" xml:space="preserve">
+    <value>プレイヤー</value>
+  </data>
+  <data name="PluginChatOverlaySettings" xml:space="preserve">
+    <value>Plugin Chat Overlay 設定###PluginChatOverlay.Config</value>
+  </data>
+  <data name="PluginChatOverlaySettings2" xml:space="preserve">
+    <value>Plugin Chat Overlay 設定</value>
+  </data>
+  <data name="PluginLink" xml:space="preserve">
+    <value>プラグインリンク</value>
+  </data>
+  <data name="PluginMessageHistoryLimit" xml:space="preserve">
+    <value>プラグイン通知の履歴件数 (10–1000)</value>
+  </data>
+  <data name="PluginMessageSeparationAndGameLog" xml:space="preserve">
+    <value>初期状態は通知分離・ゲームログコピーともにOFFです。</value>
+  </data>
+  <data name="PluginMessages" xml:space="preserve">
+    <value>通知分離: </value>
+  </data>
+  <data name="PluginMessages2" xml:space="preserve">
+    <value>プラグイン通知</value>
+  </data>
+  <data name="PluginsToShowSelectAny" xml:space="preserve">
+    <value>表示するプラグイン（複数選択可）</value>
+  </data>
+  <data name="PositiveOffsetsMoveRightOrDown" xml:space="preserve">
+    <value>横は＋で右、−で左。縦は＋で下、−で上へ移動します。1px刻みで調整でき、UI倍率に関係なく指定したpx分だけ移動します。</value>
+  </data>
+  <data name="PxAppliesToMessageTextAnd" xml:space="preserve">
+    <value>10～36px。本文と時刻に適用します。</value>
+  </data>
+  <data name="QueueMatchesCapturedSkippedFailed" xml:space="preserve">
+    <value>キュー経路確認 {0} / 捕捉 {1} / 非対象・容量超過 {2} / 失敗 {3}</value>
+  </data>
+  <data name="RenderingFailedReloadThePlugin" xml:space="preserve">
+    <value>描画に失敗しました。再ロードしてください。</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="ResetAllWindowPositionsAndSizes" xml:space="preserve">
+    <value>全ウィンドウの位置・サイズをリセット</value>
+  </data>
+  <data name="ResetBackgroundColor" xml:space="preserve">
+    <value>背景色を初期値に戻す</value>
+  </data>
+  <data name="ResetButtonPositions" xml:space="preserve">
+    <value>ボタン位置を標準に戻す</value>
+  </data>
+  <data name="ResetLayout" xml:space="preserve">
+    <value>レイアウトリセット</value>
+  </data>
+  <data name="ResetLineSpacing" xml:space="preserve">
+    <value>行の間隔を初期値に戻す</value>
+  </data>
+  <data name="ResetMessageSpacing" xml:space="preserve">
+    <value>ログの間隔を初期値に戻す</value>
+  </data>
+  <data name="ResetPaddingAndBorder" xml:space="preserve">
+    <value>余白・外枠を初期値に戻す</value>
+  </data>
+  <data name="ResetScrollbarPositionAndExtensions" xml:space="preserve">
+    <value>スクロールバー位置・伸縮を初期値に戻す</value>
+  </data>
+  <data name="ResetToDefaultFont" xml:space="preserve">
+    <value>フォントを標準に戻す</value>
+  </data>
+  <data name="ResetToWhite" xml:space="preserve">
+    <value>初期値に戻す（白）</value>
+  </data>
+  <data name="Scrollbar" xml:space="preserve">
+    <value>スクロールバー</value>
+  </data>
+  <data name="ScrollbarBottomExtensionPx" xml:space="preserve">
+    <value>スクロールバー下端の伸縮 (px)</value>
+  </data>
+  <data name="ScrollbarColor" xml:space="preserve">
+    <value>スクロールバーRGB</value>
+  </data>
+  <data name="ScrollbarGlowColor" xml:space="preserve">
+    <value>スクロールバー光彩の色</value>
+  </data>
+  <data name="ScrollbarGlowSpreadPx" xml:space="preserve">
+    <value>スクロールバー光彩の広がり (px)</value>
+  </data>
+  <data name="ScrollbarOpacity" xml:space="preserve">
+    <value>スクロールバーアルファ (%)</value>
+  </data>
+  <data name="ScrollbarTopExtensionPx" xml:space="preserve">
+    <value>スクロールバー上端の伸縮 (px)</value>
+  </data>
+  <data name="ScrollbarWidthPx" xml:space="preserve">
+    <value>スクロールバーの幅 (px)</value>
+  </data>
+  <data name="ScrollbarXOffsetFromLeftPx" xml:space="preserve">
+    <value>スクロールバー横位置・左端から (px)</value>
+  </data>
+  <data name="SecondSettingsLink" xml:space="preserve">
+    <value>二つ目の設定リンク</value>
+  </data>
+  <data name="SelectAGameOrSystemFont" xml:space="preserve">
+    <value>Dalamudのフォント選択画面で、ゲーム内・システムのフォントを選べます。日本語はプレビューで確認してください。</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>全項目を選択###all-game-filters-on</value>
+  </data>
+  <data name="SelectThisList" xml:space="preserve">
+    <value>この一覧を選択</value>
+  </data>
+  <data name="SelectedLogsAreCopiedTheGame" xml:space="preserve">
+    <value>選択したログをコピーします。ゲーム側のログ・フィルターは変わりません。</value>
+  </data>
+  <data name="SelectionAndCopying" xml:space="preserve">
+    <value>選択・コピー</value>
+  </data>
+  <data name="Self" xml:space="preserve">
+    <value>自分</value>
+  </data>
+  <data name="SeparatePluginMessages" xml:space="preserve">
+    <value>プラグイン通知分離</value>
+  </data>
+  <data name="SeparatedAddedMessagesFromLootLogs" xml:space="preserve">
+    <value>入手ログからの追記分離 {0}件（元の入手ログはバニラに残します）</value>
+  </data>
+  <data name="SetBorderThicknessToToHide" xml:space="preserve">
+    <value>外枠の太さを0にすると枠を隠せます。</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Shortcuts" xml:space="preserve">
+    <value>ショートカット</value>
+  </data>
+  <data name="ShowAllPlugins" xml:space="preserve">
+    <value>すべてのプラグインを表示</value>
+  </data>
+  <data name="ShowButtons" xml:space="preserve">
+    <value>ボタンを表示</value>
+  </data>
+  <data name="ShowChatTabBar" xml:space="preserve">
+    <value>チャットのタブバーを表示</value>
+  </data>
+  <data name="ShowChatTitleBar" xml:space="preserve">
+    <value>チャットのタイトルバーを表示</value>
+  </data>
+  <data name="ShowChatWindow" xml:space="preserve">
+    <value>チャット窓を表示</value>
+  </data>
+  <data name="ShowGameLogsOnThisTab" xml:space="preserve">
+    <value>このタブにゲームログを表示</value>
+  </data>
+  <data name="ShowInASeparateWindow" xml:space="preserve">
+    <value>独立ウィンドウとして表示</value>
+  </data>
+  <data name="ShowItemDetailsOnHover" xml:space="preserve">
+    <value>アイテムにマウスを重ねると詳細を表示</value>
+  </data>
+  <data name="ShowMessagesFromUnidentifiedPlugins" xml:space="preserve">
+    <value>プラグイン名を判別できない通知を表示</value>
+  </data>
+  <data name="ShowMessagesWithMapLinks" xml:space="preserve">
+    <value>マップリンク付きの発言を表示</value>
+  </data>
+  <data name="ShowOnlyWhileScrollingOrHovering" xml:space="preserve">
+    <value>スクロール・ホバー中のみ表示</value>
+  </data>
+  <data name="ShowOrHideChat" xml:space="preserve">
+    <value>チャット表示/非表示</value>
+  </data>
+  <data name="ShowScrollbar" xml:space="preserve">
+    <value>スクロールバーを表示</value>
+  </data>
+  <data name="ShowScrollbarGlow" xml:space="preserve">
+    <value>縁取りをつける</value>
+  </data>
+  <data name="ShowTabBar" xml:space="preserve">
+    <value>タブバーを表示</value>
+  </data>
+  <data name="ShowThisWindow" xml:space="preserve">
+    <value>このウィンドウを表示</value>
+  </data>
+  <data name="ShowTimestamps" xml:space="preserve">
+    <value>時刻表示</value>
+  </data>
+  <data name="ShowsCopiesInPCOWhileKeeping" xml:space="preserve">
+    <value>ゲーム側のログを残したままPCOにも表示します。表示項目は「タブ」で選択します。</value>
+  </data>
+  <data name="SingleMessageCopyIsAvailableFrom" xml:space="preserve">
+    <value>。右クリックの1件コピーは利用できます。</value>
+  </data>
+  <data name="SizeLockAndClickThroughFollow" xml:space="preserve">
+    <value>サイズ・固定・クリック透過は、所属ウィンドウの設定に従います。</value>
+  </data>
+  <data name="SnapDistancePx" xml:space="preserve">
+    <value>スナップ距離 (px)</value>
+  </data>
+  <data name="SnapToScreenEdgesAndOther" xml:space="preserve">
+    <value>画面端・他のチャット窓へスナップ</value>
+  </data>
+  <data name="Snapping" xml:space="preserve">
+    <value>スナップ</value>
+  </data>
+  <data name="SoftenBackgroundEdges" xml:space="preserve">
+    <value>背景の縁をぼかす</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>主体</value>
+  </data>
+  <data name="SpaceBetweenMessagesInCustomMode" xml:space="preserve">
+    <value>ログ同士の余白です。カスタム時に適用します。</value>
+  </data>
+  <data name="SpeechBubbleShowsOrHidesChat" xml:space="preserve">
+    <value>吹き出し：チャット表示/非表示。複数ウィンドウがある場合は、切り替えるウィンドウを選びます。</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>動作状況</value>
+  </data>
+  <data name="SwitchTab" xml:space="preserve">
+    <value>タブを切り替え</value>
+  </data>
+  <data name="SwitchesTheSettingsUIAndDefault" xml:space="preserve">
+    <value>設定画面と標準スタイルの外観を切り替えます。カスタムのチャット外観は保持します。既定はDalamud標準です。</value>
+  </data>
+  <data name="SwitchingRetainsYourSettings" xml:space="preserve">
+    <value>切り替えても編集値は保持されます。</value>
+  </data>
+  <data name="TabName" xml:space="preserve">
+    <value>タブ名</value>
+  </data>
+  <data name="TabOrder" xml:space="preserve">
+    <value>タブの順番</value>
+  </data>
+  <data name="TabToEdit" xml:space="preserve">
+    <value>編集するタブ</value>
+  </data>
+  <data name="Tabs" xml:space="preserve">
+    <value>タブ</value>
+  </data>
+  <data name="TestToast" xml:space="preserve">
+    <value>通知テスト</value>
+  </data>
+  <data name="TestToasts" xml:space="preserve">
+    <value>トーストの表示テスト</value>
+  </data>
+  <data name="Text" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="TextAndFonts" xml:space="preserve">
+    <value>文字・フォント</value>
+  </data>
+  <data name="TextSelection" xml:space="preserve">
+    <value>文章選択: </value>
+  </data>
+  <data name="TextSizePx" xml:space="preserve">
+    <value>文字サイズ (px)</value>
+  </data>
+  <data name="TheLeftEdgeIsAPositive" xml:space="preserve">
+    <value>横位置は窓の左端が0です。上端・下端は0で標準、＋で伸ばし、−で短くします（1px刻み）。窓の外には出ません。非表示にしても編集値は保持します。</value>
+  </data>
+  <data name="TheseControlsAreAvailableInCustom" xml:space="preserve">
+    <value>カスタム時のみ編集・適用できます。編集値は保持されます。</value>
+  </data>
+  <data name="ThisLinkCannotBeClickedHere" xml:space="preserve">
+    <value>このリンクのクリック操作は未対応です。アイテムの詳細はホバーで表示できます。</value>
+  </data>
+  <data name="TimestampColor" xml:space="preserve">
+    <value>時刻の色</value>
+  </data>
+  <data name="TimestampFormat" xml:space="preserve">
+    <value>時刻の形式</value>
+  </data>
+  <data name="ToPxNegativeValuesTightenSpacing" xml:space="preserve">
+    <value>{0}～24px。マイナスで狭く、プラスで広くなります。0が標準です。詰めすぎると文字が重なります。</value>
+  </data>
+  <data name="ToastNotifications" xml:space="preserve">
+    <value>トースト通知</value>
+  </data>
+  <data name="Toasts" xml:space="preserve">
+    <value>トースト通知: </value>
+  </data>
+  <data name="TravelMessagesSeparated" xml:space="preserve">
+    <value>移動案内の分離 {0}</value>
+  </data>
+  <data name="UIAppearance" xml:space="preserve">
+    <value>UIの外観</value>
+  </data>
+  <data name="Unavailable" xml:space="preserve">
+    <value>利用不可: </value>
+  </data>
+  <data name="UnavailableCouldNotIdentifyTheCapture" xml:space="preserve">
+    <value>利用不可: 取り込み元を判定できません。</value>
+  </data>
+  <data name="UnengagedEnemies" xml:space="preserve">
+    <value>非交戦状態の敵</value>
+  </data>
+  <data name="UseCtrlCToCopySelected" xml:space="preserve">
+    <value>Ctrl+Cで選択した文章をコピー</value>
+  </data>
+  <data name="UseWindowsToDetachTabsOr" xml:space="preserve">
+    <value>窓の分離・所属先・サイズは「ウィンドウ」で設定します。タブの右クリックからも分離できます。</value>
+  </data>
+  <data name="UsesTheSelectedUISDefault" xml:space="preserve">
+    <value>選択中のUIの標準スタイルを使用します。</value>
+  </data>
+  <data name="UsesYourCustomAppearanceWithEither" xml:space="preserve">
+    <value>編集値を適用し、UI切替でも外観を保持します。</value>
+  </data>
+  <data name="VerticalOffsetPx" xml:space="preserve">
+    <value>縦位置調整 (px)</value>
+  </data>
+  <data name="VerticalPaddingPx" xml:space="preserve">
+    <value>内側余白・縦 (px)</value>
+  </data>
+  <data name="WaitingForLogFiltersOnAn" xml:space="preserve">
+    <value>待機中: 有効なタブの表示項目が選択されていません。</value>
+  </data>
+  <data name="WidthPx" xml:space="preserve">
+    <value>幅 (px)</value>
+  </data>
+  <data name="WidthPxHeightPxIncludingTitle" xml:space="preserve">
+    <value>幅250～4000px、高さ180～3000px。タイトルバー・タブを含むサイズです。位置は変わりません。</value>
+  </data>
+  <data name="WindowControls" xml:space="preserve">
+    <value>ウィンドウ操作</value>
+  </data>
+  <data name="WindowDisplay" xml:space="preserve">
+    <value>ウィンドウの表示</value>
+  </data>
+  <data name="Windows" xml:space="preserve">
+    <value>ウィンドウ</value>
+  </data>
+  <data name="WithBothBarsOffOnlyThe" xml:space="preserve">
+    <value>両方OFFならログだけ表示します。タブの切替・再表示はログ欄の右クリックから行えます。</value>
+  </data>
+  <data name="YourPetsAndCompanions" xml:space="preserve">
+    <value>自分のペット/バディ</value>
+  </data>
+  <data name="TabNumber" xml:space="preserve"><value>タブ{0}</value></data>
+</root>

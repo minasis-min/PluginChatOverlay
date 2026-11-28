@@ -7,7 +7,7 @@ namespace PluginChatOverlay;
 
 public sealed partial class Plugin
 {
-    private static readonly string[] LayoutPages = ["外観", "スクロールバー", "文字・フォント", "リンク・時刻", "チャット横ボタン", "トースト通知"];
+    private static string[] LayoutPages =>  [PluginText.Get("Appearance"), PluginText.Get("Scrollbar"), PluginText.Get("TextAndFonts"), PluginText.Get("LinksAndTimestamps"), PluginText.Get("ChatSideButtons"), PluginText.Get("ToastNotifications")];
     private static readonly string LayoutResetIcon = FontAwesomeIcon.Undo.ToIconString();
 
     private bool DrawLayoutSettings()
@@ -17,9 +17,10 @@ public sealed partial class Plugin
         if (!ImGui.BeginTabBar("DetailedLayoutTabs")) return changed;
         try
         {
-            for (var i = 0; i < LayoutPages.Length; i++)
+            var pages = LayoutPages;
+            for (var i = 0; i < pages.Length; i++)
             {
-                if (!ImGui.BeginTabItem(LayoutPages[i])) continue;
+                if (!ImGui.BeginTabItem(pages[i] + "###layout-settings-" + i)) continue;
                 try { changed |= DrawLayoutPage(i); }
                 finally { ImGui.EndTabItem(); }
             }
@@ -33,12 +34,12 @@ public sealed partial class Plugin
         return changed;
     }
 
-    private static readonly MinasisUI.UiChoice[] AppearanceModes = [new("standard", "標準（従来のスタイル）"), new("custom", "カスタム")];
-    private static readonly MinasisUI.UiChoice[] BackgroundModes = [new("normal", "通常（基準の背景色）"), new("darken", "乗算（黒）")];
+    private static MinasisUI.UiChoice[] AppearanceModes =>  [new("standard", PluginText.Get("DefaultStandardStyle")), new("custom", PluginText.Get("Custom"))];
+    private static MinasisUI.UiChoice[] BackgroundModes =>  [new("normal", PluginText.Get("NormalBaseBackgroundColor")), new("darken", PluginText.Get("MultiplyBlack"))];
     private bool DrawAppearanceModeSettings()
     {
         var mode = (int)settings.AppearanceMode;
-        var changed = AppearanceDropdown("chat-appearance", "チャットの外観", ref mode, AppearanceModes);
+        var changed = AppearanceDropdown("chat-appearance", PluginText.Get("ChatAppearance"), ref mode, AppearanceModes);
         if (changed)
         {
             settings.AppearanceMode = (ChatAppearanceMode)mode;
@@ -47,15 +48,15 @@ public sealed partial class Plugin
             RebuildChatFont();
         }
         UiDescription(settings.IsCustomAppearance
-            ? "編集値を適用し、UI切替でも外観を保持します。"
-            : "選択中のUIの標準スタイルを使用します。");
-        UiDescription("切り替えても編集値は保持されます。");
+            ? PluginText.Get("UsesYourCustomAppearanceWithEither")
+            : PluginText.Get("UsesTheSelectedUISDefault"));
+        UiDescription(PluginText.Get("SwitchingRetainsYourSettings"));
         return changed;
     }
     private void DrawCustomAppearanceNotice()
     {
         if (!settings.IsCustomAppearance)
-            UiDescription("カスタム時のみ編集・適用できます。編集値は保持されます。");
+            UiDescription(PluginText.Get("TheseControlsAreAvailableInCustom"));
     }
     private bool AppearanceDropdown(string id,string label,ref int selected,MinasisUI.UiChoice[] choices)
         => UiDropdown(id,label,ref selected,choices,280 * ImGuiHelpers.GlobalScale);
@@ -116,12 +117,12 @@ public sealed partial class Plugin
             var changed = false;
             if (minasisFrame)
             {
-                if (workspace.Flow.GuardedResetButton("layout-reset", "レイアウトリセット")) { ResetLayoutSettings(); changed = true; }
+                if (workspace.Flow.GuardedResetButton("layout-reset", PluginText.Get("ResetLayout"))) { ResetLayoutSettings(); changed = true; }
             }
             else
             {
-                if (UiButton("レイアウトリセット") && io.KeyCtrl && io.KeyShift) { ResetLayoutSettings(); changed = true; }
-                UiTooltip("Ctrl＋Shiftを押しながらクリック");
+                if (UiButton(PluginText.Label("ResetLayout")) && io.KeyCtrl && io.KeyShift) { ResetLayoutSettings(); changed = true; }
+                UiTooltip(PluginText.Get("HoldShiftCtrlAndClick"));
             }
             return changed;
         }

@@ -11,7 +11,7 @@ public sealed partial class Plugin
     private IFontHandle? chatFont;
     private SingleFontChooserDialog? fontChooser;
     private string fontNotice = "";
-    private string fontName = "Dalamud標準";
+    private string fontName = PluginText.Get("DalamudDefault");
     private bool fontWasAvailable;
     private void ApplyUiVisibility()
     {
@@ -21,7 +21,7 @@ public sealed partial class Plugin
     private void RebuildChatFont()
     {
         settings.NormalizeLineSpacing();
-        chatFont?.Dispose(); chatFont = null; fontWasAvailable = false; fontNotice = ""; fontName = "Dalamud標準";
+        chatFont?.Dispose(); chatFont = null; fontWasAvailable = false; fontNotice = ""; fontName = PluginText.Get("DalamudDefault");
         fontSizeEdited = false;
         InvalidateRowLayouts();
         try
@@ -31,7 +31,7 @@ public sealed partial class Plugin
             fontAtlas ??= pi.UiBuilder.CreateFontAtlas(FontAtlasAutoRebuildMode.Async, false, "Plugin Chat Overlay fonts");
             chatFont = new SingleFontSpec { FontId = id, SizePx = settings.FontSize, LetterSpacing = settings.EffectiveLetterSpacing }.CreateFontHandle(fontAtlas);
         }
-        catch (Exception ex) { fontNotice = "フォントを復元できないためDalamud標準フォントを使用します。"; log.Warning(ex, "Chat font unavailable"); }
+        catch (Exception ex) { fontNotice = PluginText.Get("CouldNotRestoreTheFontUsing"); log.Warning(ex, "Chat font unavailable"); }
     }
     private void UpdateFontChooser()
     {
@@ -49,7 +49,7 @@ public sealed partial class Plugin
                         RebuildChatFont(); Save();
                     }
                 }
-                catch (Exception ex) { fontNotice = "フォントを変更できませんでした。"; log.Warning(ex, "Font selection failed"); }
+                catch (Exception ex) { fontNotice = PluginText.Get("CouldNotChangeTheFont"); log.Warning(ex, "Font selection failed"); }
                 finally { fontChooser.Dispose(); fontChooser = null; }
             }
         }
@@ -58,25 +58,25 @@ public sealed partial class Plugin
             fontWasAvailable = chatFont.Available;
             InvalidateRowLayouts();
         }
-        if (chatFont?.LoadException != null) fontNotice = "フォント読込失敗。Dalamud標準フォントで表示します。";
+        if (chatFont?.LoadException != null) fontNotice = PluginText.Get("CouldNotLoadTheFontUsing");
     }
     private bool DrawFontSettings()
     {
-        ImGui.TextWrapped("フォント: " + fontName);
-        if (UiButton("フォントを選択"))
+        ImGui.TextWrapped(PluginText.Get("Font") + fontName);
+        if (UiButton(PluginText.Label("ChooseFont")))
         {
             fontChooser?.Dispose();
             fontChooser = new((Dalamud.Interface.UiBuilder)pi.UiBuilder, false, "Plugin Chat Overlay font chooser")
-            { Title = "チャットのフォント", PreviewText = "[23:34] 日本語チャット ABC abc 0123" };
+            { Title = PluginText.Get("ChatFont"), PreviewText = PluginText.Get("ChatPreviewABCAbc") };
             IFontId id = DalamudDefaultFontAndFamilyId.Instance;
             try { id = FontChoice.Restore(settings.FontIdType, settings.FontIdJson) ?? id; }
             catch { /* A missing saved font must not prevent opening the chooser. */ }
             fontChooser.SelectedFont = new SingleFontSpec { FontId = id, SizePx = settings.FontSize, LetterSpacing = settings.EffectiveLetterSpacing };
         }
         ImGui.SameLine();
-        var changed = UiButton("フォントを標準に戻す");
+        var changed = UiButton(PluginText.Label("ResetToDefaultFont"));
         if (changed) { settings.FontIdType = ""; settings.FontIdJson = ""; RebuildChatFont(); }
-        UiDescription("Dalamudのフォント選択画面で、ゲーム内・システムのフォントを選べます。日本語はプレビューで確認してください。");
+        UiDescription(PluginText.Get("SelectAGameOrSystemFont"));
         if (fontNotice.Length > 0) ImGui.TextWrapped(fontNotice);
         return changed;
     }

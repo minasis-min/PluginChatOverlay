@@ -59,13 +59,13 @@ internal sealed class GameLogCapture : IDisposable
     internal static string Diagnostic(bool enabled, bool catalogAvailable, string catalogDiagnostic,
         bool captureCompatible, string captureDiagnostic, bool drawingFault, bool subscribed, bool hasSelection)
     {
-        if(drawingFault) return "停止中: 描画エラーが発生しています。再ロードしてください。";
-        if(!catalogAvailable) return "利用不可: "+catalogDiagnostic;
-        if(!captureCompatible) return "利用不可: 取り込み元を判定できません。"+captureDiagnostic;
-        if(!subscribed) return "利用不可: チャットイベントを購読できませんでした。再ロードしてください。";
-        if(!enabled) return "OFF（設定で無効）";
-        if(!hasSelection) return "待機中: 有効なタブの表示項目が選択されていません。";
-        return "有効: 選択したゲームログをコピーします。";
+        if(drawingFault) return PluginText.Get("PausedAfterARenderingErrorReload");
+        if(!catalogAvailable) return PluginText.Get("Unavailable")+catalogDiagnostic;
+        if(!captureCompatible) return PluginText.Get("UnavailableCouldNotIdentifyTheCapture")+captureDiagnostic;
+        if(!subscribed) return PluginText.Get("CouldNotSubscribeToChatEvents");
+        if(!enabled) return PluginText.Get("OffInSettings");
+        if(!hasSelection) return PluginText.Get("WaitingForLogFiltersOnAn");
+        return PluginText.Get("CopyingSelectedGameLogs");
     }
     public void Dispose()
     {

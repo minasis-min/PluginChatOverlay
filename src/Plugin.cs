@@ -1,4 +1,5 @@
 using Dalamud.Bindings.ImGui;
+using Dalamud.Game;
 using Dalamud.Game.Command;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
@@ -58,9 +59,11 @@ public sealed partial class Plugin : IDalamudPlugin
 #else
         store = new(assemblyDirectory);
 #endif
-        try { settings = store.Load(); }
-        catch (Exception ex) { settings = new(); saveNotice = "設定読込失敗。既定値で起動しました。"; log.Error(ex, "Settings load failed"); }
-        workspace = CreateWorkspace(settings.WorkspacePreferences); ui = workspace.Controls;
+        try { settings = store.Load(englishDefaults: clientState.ClientLanguage != ClientLanguage.Japanese); }
+        catch (Exception ex) { settings = new(); saveNotice = "CouldNotLoadSettingsStartedWith"; log.Error(ex, "Settings load failed"); }
+        PluginText.SetLanguage(settings.DisplayLanguage, clientState.ClientLanguage == ClientLanguage.Japanese);
+        workspace = CreateWorkspace(settings.WorkspacePreferences);
+        ui = workspace.Controls;
         history.ApplyLimit(settings.HistoryLimit);
         history.ApplyGameLimit(settings.GameHistoryLimit);
         gameLogCatalog = GameLogCatalog.Load(data, log);
@@ -119,12 +122,20 @@ public sealed partial class Plugin : IDalamudPlugin
     private void Save()
     {
         try { UpdateGameLogSelection(); store.Save(settings); saveNotice = ""; }
-        catch (Exception ex) { saveNotice = "設定を保存できませんでした。"; log.Error(ex, "Settings save failed"); }
+        catch (Exception ex) { saveNotice = "CouldNotSaveSettings"; log.Error(ex, "Settings save failed"); }
     }
     private void Draw()
     {
         lock (renderCacheGate)
         {
+            if (pendingLanguageChange)
+            {
+                pendingLanguageChange = false;
+                PluginText.SetLanguage(settings.DisplayLanguage, clientState.ClientLanguage == ClientLanguage.Japanese);
+                workspace.UseEnglish = PluginText.IsEnglish;
+                workspace.UpdateLabels(CreateWorkspaceDefinition());
+                presentationRevision++;
+            }
             if (workspaceFonts != null) workspaceFonts.Draw([workspace], DrawCore); else DrawCore();
         }
     }

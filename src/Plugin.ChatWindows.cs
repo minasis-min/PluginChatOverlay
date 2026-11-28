@@ -82,9 +82,9 @@ public sealed partial class Plugin
                     {
                         try
                         {
-                            if (ImGui.MenuItem("ウィンドウ化")) { tab.Detached = true; tab.Visible = true; state.ResetGeometry = true; Save(); }
-                            if (ImGui.MenuItem("このタブの設定")) OpenTabSettings(tab.Id);
-                            if (ImGui.MenuItem("タブバーを隠す")) { SetTabBarVisible(false); Save(); }
+                            if (ImGui.MenuItem(PluginText.Label("DetachToWindow"))) { tab.Detached = true; tab.Visible = true; state.ResetGeometry = true; Save(); }
+                            if (ImGui.MenuItem(PluginText.Label("ConfigureThisTab"))) OpenTabSettings(tab.Id);
+                            if (ImGui.MenuItem(PluginText.Label("HideTabBar"))) { SetTabBarVisible(false); Save(); }
                         }
                         finally { ImGui.EndPopup(); }
                     }
@@ -119,10 +119,10 @@ public sealed partial class Plugin
                     {
                         try
                         {
-                            if (!childTab.Detached && ImGui.MenuItem("ウィンドウ化"))
+                            if (!childTab.Detached && ImGui.MenuItem(PluginText.Label("DetachToWindow")))
                             { childTab.Detached = true; childTab.ParentWindowId = ""; childTab.Visible = true; state.ResetGeometry = true; Save(); }
-                            if (ImGui.MenuItem("このタブの設定")) OpenTabSettings(childTab.Id);
-                            if (ImGui.MenuItem("タブバーを隠す")) { SetTabBarVisible(false); Save(); }
+                            if (ImGui.MenuItem(PluginText.Label("ConfigureThisTab"))) OpenTabSettings(childTab.Id);
+                            if (ImGui.MenuItem(PluginText.Label("HideTabBar"))) { SetTabBarVisible(false); Save(); }
                         }
                         finally { ImGui.EndPopup(); }
                     }
