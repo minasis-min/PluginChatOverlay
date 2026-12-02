@@ -406,7 +406,7 @@
     <value>通常（基準の背景色）</value>
   </data>
   <data name="NormalDrawsTheBaseBackgroundColor" xml:space="preserve">
-    <value>通常は基準の背景色を重ね、乗算（黒）は背後を暗くします。切り替えても編集値は保持します。</value>
+    <value>通常は基準の背景色を重ね、乗算（黒）は背後を暗くします。</value>
   </data>
   <data name="OffInSettings" xml:space="preserve">
     <value>OFF（設定で無効）</value>

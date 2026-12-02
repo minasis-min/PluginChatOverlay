@@ -86,7 +86,7 @@ public sealed partial class Plugin
         var tabs=settings.WindowTabs(settings.WindowOf(selected)).ToArray();
         foreach(var tab in tabs)
         {
-            var clicked=minasisFrame ? ui.Selectable("tab-order-"+tab.Id,tab.Name,tab.Id==selectedSettingsTab)
+            var clicked=minasisFrame ? workspace.Flow.SelectableRow("tab-order-"+tab.Id,tab.Name,tab.Id==selectedSettingsTab)
                 : ImGui.Selectable(tab.Name+"###tab-order-"+tab.Id,tab.Id==selectedSettingsTab);
             if(clicked) selectedSettingsTab=tab.Id;
         }

@@ -24,7 +24,7 @@ public sealed partial class Plugin
         UiSection(PluginText.Get("BackgroundEdgesPaddingAndBorder"));
         var alpha = settings.BackgroundAlpha * 100;
         if (UiSlider(PluginText.Label("BackgroundOpacity"), ref alpha, 0, 100)) { settings.BackgroundAlpha = alpha / 100; changed = true; }
-        DrawCustomAppearanceNotice();
+
         ImGui.BeginDisabled(!settings.IsCustomAppearance);
         try
         {
@@ -33,27 +33,38 @@ public sealed partial class Plugin
             { settings.BackgroundMode = (ChatBackgroundMode)background; changed = true; }
             UiDescription(PluginText.Get("NormalDrawsTheBaseBackgroundColor"));
             var blur = settings.BackgroundBlur;
-            if (UiCheckbox(PluginText.Label("SoftenBackgroundEdges"), ref blur)) { settings.BackgroundBlur = blur; changed = true; }
-            if (blur)
+            var strength = settings.BlurStrength;
+            if (minasisFrame)
             {
-                var strength = settings.BlurStrength;
-                if (UiSlider(PluginText.Label("EdgeBlurWidthPx"), ref strength, .1f, 24, "%.1f")) { settings.BlurStrength = strength; changed = true; }
+                if (workspace.SettingsForm.EnabledSlider("background-blur", PluginText.Get("EdgeBlurWidthPx"),
+                    ref blur, ref strength, .1f, 24, "%.1f px"))
+                { settings.BackgroundBlur = blur; settings.BlurStrength = strength; changed = true; }
             }
+            else
+            {
+                if (UiCheckbox(PluginText.Label("SoftenBackgroundEdges"), ref blur)) { settings.BackgroundBlur = blur; changed = true; }
+                if (blur && UiSlider(PluginText.Label("EdgeBlurWidthPx"), ref strength, .1f, 24, "%.1f px"))
+                { settings.BlurStrength = strength; changed = true; }
+            }
+            if (minasisFrame) workspace.SettingsForm.CardDivider();
+            else ImGui.Separator();
             var customLayout = settings.CustomWindowLayout;
             if (UiCheckbox(PluginText.Label("CustomizePaddingAndBorder"), ref customLayout)) { settings.CustomWindowLayout = customLayout; changed = true; }
             ImGui.BeginDisabled(!customLayout);
             try
             {
                 var x = settings.InnerPaddingX;
-                if (AppearanceInteger(PluginText.Get("HorizontalPaddingPx"), ref x, 0, 40)) { settings.InnerPaddingX = x; changed = true; }
+                if (AppearanceInteger(PluginText.Label("HorizontalPaddingPx"), ref x, 0, 40)) { settings.InnerPaddingX = x; changed = true; }
                 var y = settings.InnerPaddingY;
-                if (AppearanceInteger(PluginText.Get("VerticalPaddingPx"), ref y, 0, 40)) { settings.InnerPaddingY = y; changed = true; }
+                if (AppearanceInteger(PluginText.Label("VerticalPaddingPx"), ref y, 0, 40)) { settings.InnerPaddingY = y; changed = true; }
                 var border = settings.BorderWidth;
-                if (AppearanceInteger(PluginText.Get("BorderThicknessPx"), ref border, 0, 8)) { settings.BorderWidth = border; changed = true; }
+                if (AppearanceInteger(PluginText.Label("BorderThicknessPx"), ref border, 0, 8)) { settings.BorderWidth = border; changed = true; }
                 changed |= AppearanceColor(PluginText.Get("BorderColor"), settings.BorderColor, color => settings.BorderColor = color);
                 var rounding = settings.WindowRounding;
-                if (AppearanceInteger(PluginText.Get("CornerRadiusPx"), ref rounding, 0, 24)) { settings.WindowRounding = rounding; changed = true; }
-                if (UiButton(PluginText.Label("ResetPaddingAndBorder"))) { ResetWindowLayoutDefaults(); changed = true; }
+                if (AppearanceInteger(PluginText.Label("CornerRadiusPx"), ref rounding, 0, 24)) { settings.WindowRounding = rounding; changed = true; }
+                if (minasisFrame
+                    ? workspace.Flow.Command("reset-window-layout", PluginText.Get("ResetPaddingAndBorder"), SoftCharcoalFlowUiKit.CommandRole.Quiet)
+                    : UiButton(PluginText.Label("ResetPaddingAndBorder"))) { ResetWindowLayoutDefaults(); changed = true; }
             } finally { ImGui.EndDisabled(); }
             UiDescription(PluginText.Get("SetBorderThicknessToToHide"));
         }
@@ -87,8 +98,15 @@ public sealed partial class Plugin
         var rgba = ImGui.ColorConvertU32ToFloat4(settings.ResolveScrollbarColor(ImGui.GetColorU32(ImGuiCol.ScrollbarGrab)));
         var rgb = new Vector3(rgba.X, rgba.Y, rgba.Z);
         ImGui.SetNextItemWidth(240);
-        if (ImGui.ColorEdit3(PluginText.Label("ScrollbarColor"), ref rgb, ImGuiColorEditFlags.Uint8))
-        { settings.ScrollbarColor = ImGui.ColorConvertFloat4ToU32(new(rgb, rgba.W)); changed = true; }
+        var colorChanged = minasisFrame
+            ? workspace.SettingsForm.Color("scrollbar-color", PluginText.Get("ScrollbarColor"), ref rgba)
+            : ImGui.ColorEdit3(PluginText.Label("ScrollbarColor"), ref rgb, ImGuiColorEditFlags.Uint8);
+        if (colorChanged)
+        {
+            if (minasisFrame) rgb = new(rgba.X, rgba.Y, rgba.Z);
+            settings.ScrollbarColor = ImGui.ColorConvertFloat4ToU32(new(rgb, rgba.W));
+            changed = true;
+        }
         var scrollbarAlpha = rgba.W * 100;
         if (UiSlider(PluginText.Label("ScrollbarOpacity"), ref scrollbarAlpha, 0, 100))
         { settings.ScrollbarColor = ImGui.ColorConvertFloat4ToU32(new(rgb, scrollbarAlpha / 100)); changed = true; }
@@ -98,7 +116,7 @@ public sealed partial class Plugin
         {
             changed |= AppearanceColor(PluginText.Get("ScrollbarGlowColor"), settings.ScrollbarOutlineColor, color => settings.ScrollbarOutlineColor = color);
             var outlineWidth = settings.ScrollbarOutlineWidth;
-            if (AppearanceInteger(PluginText.Get("ScrollbarGlowSpreadPx"), ref outlineWidth, 1, 4)) { settings.ScrollbarOutlineWidth = outlineWidth; changed = true; }
+            if (AppearanceInteger(PluginText.Label("ScrollbarGlowSpreadPx"), ref outlineWidth, 1, 4)) { settings.ScrollbarOutlineWidth = outlineWidth; changed = true; }
         }
         return changed;
     }
@@ -107,17 +125,17 @@ public sealed partial class Plugin
     {
         var changed = false;
         var width = settings.ScrollbarWidth;
-        if (AppearanceInteger(PluginText.Get("ScrollbarWidthPx"), ref width, 2, 24)) { settings.ScrollbarWidth = width; changed = true; }
+        if (AppearanceInteger(PluginText.Label("ScrollbarWidthPx"), ref width, 2, 24)) { settings.ScrollbarWidth = width; changed = true; }
         var referenceWidth = PrimaryWindowTab?.Width ?? settings.Width;
         var referencePadding = settings.CustomWindowLayout ? settings.InnerPaddingX : settings.IsCustomAppearance && settings.CustomChatStyle is { } customStyle
             ? customStyle.Metrics[0] * ChatStyleSnapshot.Scale(Dalamud.Interface.Utility.ImGuiHelpers.GlobalScale) : ImGui.GetStyle().WindowPadding.X;
         var offsetX = settings.ScrollbarPositionX ?? (int)MathF.Round(Math.Clamp(settings.ScrollbarLeft ? referencePadding + settings.ScrollbarOffsetX
             : referenceWidth - referencePadding - settings.ScrollbarWidth + settings.ScrollbarOffsetX, 0, Math.Max(0, referenceWidth - settings.ScrollbarWidth)));
-        if (AppearanceInteger(PluginText.Get("ScrollbarXOffsetFromLeftPx"), ref offsetX, 0, 20000)) { settings.ScrollbarPositionX = offsetX; changed = true; }
+        if (AppearanceInteger(PluginText.Label("ScrollbarXOffsetFromLeftPx"), ref offsetX, 0, 20000)) { settings.ScrollbarPositionX = offsetX; changed = true; }
         var top = settings.ScrollbarTopAdjustment ?? -settings.ScrollbarOffsetY;
-        if (AppearanceInteger(PluginText.Get("ScrollbarTopExtensionPx"), ref top, -200, 200)) { settings.ScrollbarTopAdjustment = top; changed = true; }
+        if (AppearanceInteger(PluginText.Label("ScrollbarTopExtensionPx"), ref top, -200, 200)) { settings.ScrollbarTopAdjustment = top; changed = true; }
         var bottom = settings.ScrollbarBottomAdjustment ?? settings.ScrollbarOffsetY;
-        if (AppearanceInteger(PluginText.Get("ScrollbarBottomExtensionPx"), ref bottom, -200, 200)) { settings.ScrollbarBottomAdjustment = bottom; changed = true; }
+        if (AppearanceInteger(PluginText.Label("ScrollbarBottomExtensionPx"), ref bottom, -200, 200)) { settings.ScrollbarBottomAdjustment = bottom; changed = true; }
         if (UiButton(PluginText.Label("ResetScrollbarPositionAndExtensions"))) { ResetScrollbarPlacement(); changed = true; }
 
         return changed;
@@ -198,7 +216,7 @@ public sealed partial class Plugin
         var snap = settings.SnapWindows;
         if (UiCheckbox(PluginText.Label("SnapToScreenEdgesAndOther"), ref snap)) { settings.SnapWindows = snap; changed = true; }
         var distance = settings.SnapDistance;
-        if (UiSlider(PluginText.Label("SnapDistancePx"), ref distance, 4, 40)) { settings.SnapDistance = distance; changed = true; }
+        if (UiSlider(PluginText.Label("SnapDistancePx"), ref distance, 4, 40, "%.0f px")) { settings.SnapDistance = distance; changed = true; }
         return changed;
     }
     private bool DrawTextDecorationSettings() => SettingsCard("DrawTextDecorationSettings", DrawTextDecorationSettingsBody);
@@ -207,7 +225,7 @@ public sealed partial class Plugin
         UiSection(PluginText.Get("CharacterSpacingAndOutline"));
         var changed = false;
         var spacing = settings.LetterSpacing;
-        if (AppearanceInteger(PluginText.Get("CharacterSpacingPx"), ref spacing, -2, 12))
+        if (AppearanceInteger(PluginText.Label("CharacterSpacingPx"), ref spacing, -2, 12))
         { settings.LetterSpacing = spacing; RebuildChatFont(); changed = true; }
         UiDescription(PluginText.Get("AppliesToThePCOFontNegative"));
         var edge = settings.TextOutline;
@@ -223,15 +241,18 @@ public sealed partial class Plugin
     private bool AppearanceInteger(string label, ref int value, int minimum, int maximum)
     {
         ImGui.SetNextItemWidth(200);
-        var changed = UiInputInt(label, ref value, 1, 4);
+        var changed = UiInputInt(label, ref value, 1, 4, minimum, maximum);
         if (changed) value = Math.Clamp(value, minimum, maximum);
         return changed;
     }
-    private static bool AppearanceColor(string label, uint value, Action<uint> save)
+    private bool AppearanceColor(string label, uint value, Action<uint> save)
     {
         ImGui.SetNextItemWidth(240);
         var rgba = ImGui.ColorConvertU32ToFloat4(value);
-        if (!ImGui.ColorEdit4(label, ref rgba)) return false;
+        var changed = minasisFrame
+            ? workspace.SettingsForm.Color(SettingId(label), VisibleLabel(label), ref rgba)
+            : ImGui.ColorEdit4(label, ref rgba);
+        if (!changed) return false;
         save(ImGui.ColorConvertFloat4ToU32(rgba));
         return true;
     }

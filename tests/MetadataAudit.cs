@@ -11,7 +11,7 @@ internal static class MetadataAudit
     {
         using var stream=File.OpenRead(path);
         var hash=Convert.ToHexString(SHA256.HashData(stream));
-        if(hash!="C726C1DE70B76A7ACC970F48E29589CD61205F08DAEC9586D112A977583055F5") throw new Exception("DLL mismatch");
+        if(hash!="45A28993F4E7DB5CFE1A2040806FCABE1B473F76F6920829AB260FA90395A041") throw new Exception("DLL mismatch");
         stream.Position=0;
         using var pe=new PEReader(stream);
         var reader=pe.GetMetadataReader();

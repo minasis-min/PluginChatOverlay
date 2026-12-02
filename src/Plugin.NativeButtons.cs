@@ -160,7 +160,7 @@ public sealed partial class Plugin
     private bool NativeOffsetInput(string id, string label, ref int value)
     {
         ImGui.SetNextItemWidth(180 * ImGuiHelpers.GlobalScale);
-        var changed = minasisFrame ? ui.InputInt(id, label, ref value, 1, true, -2000, 2000)
+        var changed = minasisFrame ? workspace.SettingsForm.Integer(id, label, ref value, step: 1, min: -2000, max: 2000)
             : ImGui.InputInt(label, ref value, 1, 10);
         if (changed) value = Math.Clamp(value, -2000, 2000);
         return changed;

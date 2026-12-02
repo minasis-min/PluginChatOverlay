@@ -406,7 +406,7 @@
     <value>Normal (base background color)</value>
   </data>
   <data name="NormalDrawsTheBaseBackgroundColor" xml:space="preserve">
-    <value>Normal draws the base background color. Multiply (Black) darkens what is behind the window. Both modes retain your settings.</value>
+    <value>Normal draws the base background color. Multiply (Black) darkens what is behind the window.</value>
   </data>
   <data name="OffInSettings" xml:space="preserve">
     <value>Off in settings</value>

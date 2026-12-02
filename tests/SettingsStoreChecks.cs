@@ -25,6 +25,18 @@ internal static class SettingsStoreChecks
         restoredSize.ConfigWidth = float.NaN; restoredSize.ConfigHeight = float.PositiveInfinity; restoredSize.Normalize();
         Check(restoredSize.ConfigWidth == 740 && restoredSize.ConfigHeight == 540,
             "invalid settings window dimensions fall back to finite defaults");
+        var layout = distribution.Load();
+        layout.BackgroundAlpha = 26f / 100;
+        layout.BlurStrength = 2.7f;
+        layout.BackgroundBlur = true;
+        distribution.Save(layout);
+        layout = distribution.Load();
+        Check(Math.Abs(layout.BackgroundAlpha * 100 - 26) < .0001f && Math.Abs(layout.BlurStrength - 2.7f) < .0001f,
+            "26 percent background and 2.7 px edge blur survive standard configuration save and reload");
+        layout.BackgroundBlur = false;
+        distribution.Save(layout);
+        Check(Math.Abs(distribution.Load().BlurStrength - 2.7f) < .0001f,
+            "disabling edge blur preserves its decimal editing value");
         var rejected = false;
         try { SettingsStore.ForDistribution("relative-config", assemblyDir); } catch (IOException) { rejected = true; }
         Check(rejected, "distribution settings reject relative storage path");

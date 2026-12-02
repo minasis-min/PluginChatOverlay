@@ -30,7 +30,17 @@ internal static class WorkspaceChecks
                 try
                 {
                     workspace.Select("layout", "links");
-                    workspace.Draw(() => workspace.PageScrollPane("test-body", () => draw.Invoke(plugin, null)));
+                    workspace.Draw(() => workspace.PageScrollPane("test-body", () =>
+                    {
+                        draw.Invoke(plugin, null);
+                        var slider = typeof(Plugin).GetMethod("UiSlider", flags)!;
+                        object[] percent = ["Background opacity###percent-check", 26f, 0f, 100f, "%.0f%%"];
+                        object[] pixels = ["Edge blur width###blur-check", 2.7f, .1f, 24f, "%.1f px"];
+                        slider.Invoke(plugin, percent);
+                        slider.Invoke(plugin, pixels);
+                        if (Math.Abs((float)percent[1] - 26) > .0001f || Math.Abs((float)pixels[1] - 2.7f) > .0001f)
+                            throw new Exception("slider redraw changed a saved percent or decimal-px value");
+                    }));
                     if (workspace.Tab != 3 || workspace.Page != 2) throw new Exception("workspace selection changed");
                 }
                 finally { ImGui.End(); }

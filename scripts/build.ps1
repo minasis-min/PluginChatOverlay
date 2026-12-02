@@ -1,6 +1,6 @@
 param([switch]$Distribution)
 . "$PSScriptRoot/Environment.ps1"
-$taskUiVendor = Join-Path $ProjectRoot 'vendor/MinasisUI/1.0.26'
+$taskUiVendor = Join-Path $ProjectRoot 'vendor/MinasisUI/1.0.32'
 $taskUiOrigin = Get-Content -LiteralPath (Join-Path $taskUiVendor 'ADOPTION.json') -Raw | ConvertFrom-Json
 if ((Get-FileHash -LiteralPath (Join-Path $taskUiVendor 'MinasisUI.dll')).Hash -ne $taskUiOrigin.DllSHA256) { throw 'Pinned MinasisUI DLL mismatch' }
 New-Item -ItemType Directory -Force 'artifacts/checks','artifacts/plugin' | Out-Null
@@ -17,7 +17,7 @@ foreach($taskProject in @('src/PluginChatOverlay.csproj','tests/Checks.csproj'))
   dotnet build $taskProject -c Release --disable-build-servers -p:UseSharedCompilation=false @taskBuildOptions
   if($LASTEXITCODE -ne 0) { throw "Build failed: $taskProject" }
 }
-$taskCheckArgs=@('.dependencies/Dalamud-15.0.3.6/Dalamud.dll')
+$taskCheckArgs=@('.dependencies/Dalamud-15.0.4.2/Dalamud.dll')
 if(Test-Path -LiteralPath 'research/masked/MaskedDalamud.dll') { $taskCheckArgs+='research/masked/MaskedDalamud.dll' }
 dotnet 'artifacts/bin/Checks/Release/net10.0-windows/Checks.dll' @taskCheckArgs | Tee-Object 'artifacts/checks/results.txt'
 if($LASTEXITCODE -ne 0) { throw 'Checks failed' }

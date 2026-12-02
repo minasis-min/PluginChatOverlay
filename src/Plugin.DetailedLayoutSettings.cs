@@ -48,15 +48,13 @@ public sealed partial class Plugin
             RebuildChatFont();
         }
         UiDescription(settings.IsCustomAppearance
-            ? PluginText.Get("UsesYourCustomAppearanceWithEither")
-            : PluginText.Get("UsesTheSelectedUISDefault"));
-        UiDescription(PluginText.Get("SwitchingRetainsYourSettings"));
+            ? PluginText.Get("UsesYourCustomAppearanceWithEither") + " " + PluginText.Get("SwitchingRetainsYourSettings")
+            : PluginText.Get("TheseControlsAreAvailableInCustom"));
         return changed;
     }
     private void DrawCustomAppearanceNotice()
     {
-        if (!settings.IsCustomAppearance)
-            UiDescription(PluginText.Get("TheseControlsAreAvailableInCustom"));
+        if (!settings.IsCustomAppearance) UiDescription(PluginText.Get("TheseControlsAreAvailableInCustom"));
     }
     private bool AppearanceDropdown(string id,string label,ref int selected,MinasisUI.UiChoice[] choices)
         => UiDropdown(id,label,ref selected,choices,280 * ImGuiHelpers.GlobalScale);

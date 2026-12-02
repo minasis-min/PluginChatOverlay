@@ -111,10 +111,10 @@ public sealed partial class Plugin
     {
         UiSection(PluginText.Get("ToastNotifications"));
         var enabled = settings.SeparatePluginToasts;
-        var changed = UiCheckbox(PluginText.Label("DisplaySupportedPluginToastsInPCO"), ref enabled);
+        var changed = UiCheckbox(PluginText.Label("DisplaySupportedPluginToastsInPCO"), ref enabled, PluginText.Get("PCODrawsSupportedPluginToastsOther"));
         if (changed) { settings.SeparatePluginToasts = enabled; StopPluginToasts(); }
-        UiDescription(PluginText.Get("PCODrawsSupportedPluginToastsOther"));
-        if (UiButton(PluginText.Label("TestToast"))) TestPluginToast();
+        if (!minasisFrame) UiDescription(PluginText.Get("PCODrawsSupportedPluginToastsOther"));
+        if (UiPrimaryAction(PluginText.Label("TestToast"), Dalamud.Interface.FontAwesomeIcon.Bell)) TestPluginToast();
         return changed;
     }
     private bool DrawPluginToastSettings() => SettingsCard("DrawPluginToastSettings", DrawPluginToastSettingsBody);
@@ -130,11 +130,11 @@ public sealed partial class Plugin
         }
         var background = ImGui.ColorConvertU32ToFloat4(settings.ToastBackgroundColor);
         var colorChanged = minasisFrame
-            ? ui.ColorInput("toast-background", PluginText.Get("BackgroundColorAndOpacity"), ref background)
+            ? workspace.SettingsForm.Color("toast-background", PluginText.Get("BackgroundColorAndOpacity"), ref background)
             : ImGui.ColorEdit4(PluginText.Label("BackgroundColorAndOpacity"), ref background);
         if (colorChanged) { settings.ToastBackgroundColor = ImGui.ColorConvertFloat4ToU32(background); changed = true; }
         if (UiButton(PluginText.Label("ResetBackgroundColor"))) { settings.ToastBackgroundColor = Settings.DefaultToastBackgroundColor; changed = true; }
-        if (UiButton(PluginText.Label("TestToasts"))) TestPluginToast();
+        if (UiPrimaryAction(PluginText.Label("TestToasts"), Dalamud.Interface.FontAwesomeIcon.Bell)) TestPluginToast();
         return changed;
     }
     private void TestPluginToast(bool pair = false)

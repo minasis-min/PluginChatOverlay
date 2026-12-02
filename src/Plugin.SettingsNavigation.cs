@@ -21,7 +21,7 @@ public sealed partial class Plugin
             ImGui.SetNextWindowFocus(); ImGui.SetNextWindowCollapsed(false, ImGuiCond.Always);
             focusConfig = false;
         }
-        var draw = ImGui.Begin(PluginText.Get("PluginChatOverlaySettings"), ref configOpen, ImGuiWindowFlags.NoSavedSettings);
+        var draw = ImGui.Begin(PluginText.Get("PluginChatOverlaySettings"), ref configOpen);
         try
         {
             if (!draw) return;

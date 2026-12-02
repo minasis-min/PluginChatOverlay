@@ -1,7 +1,7 @@
 . "$PSScriptRoot/Environment.ps1"
 & "$PSScriptRoot/build.ps1" -Distribution
 
-$taskUiVendor = Join-Path $ProjectRoot 'vendor/MinasisUI/1.0.26'
+$taskUiVendor = Join-Path $ProjectRoot 'vendor/MinasisUI/1.0.32'
 $taskUiOrigin = Get-Content -LiteralPath (Join-Path $taskUiVendor 'ADOPTION.json') -Raw | ConvertFrom-Json
 $taskBinary = Join-Path $ProjectRoot 'artifacts/distribution-build/bin/Release/net10.0-windows'
 $taskDll = Join-Path $taskBinary 'PluginChatOverlay.dll'
@@ -13,7 +13,7 @@ $taskTag = 'v' + $taskVersion
 $taskReleaseBase = "https://github.com/minasis-min/PluginChatOverlay/releases/download/$taskTag"
 if ($taskManifest.IconUrl -ne "$taskReleaseBase/icon.png") { throw 'Icon URL version mismatch' }
 
-[Reflection.Assembly]::LoadFrom((Join-Path $ProjectRoot '.dependencies/Dalamud-15.0.3.6/Mono.Cecil.dll')) | Out-Null
+[Reflection.Assembly]::LoadFrom((Join-Path $ProjectRoot '.dependencies/Dalamud-15.0.4.2/Mono.Cecil.dll')) | Out-Null
 $taskModule = [Mono.Cecil.ModuleDefinition]::ReadModule($taskDll)
 try {
     $taskConstructor = $taskModule.Types.Where({ $_.FullName -eq 'PluginChatOverlay.Plugin' }).Methods.Where({ $_.Name -eq '.ctor' })
@@ -90,7 +90,7 @@ $taskEntry.CategoryTags = @('UI')
 $taskEntry.DownloadLinkInstall = "$taskReleaseBase/PluginChatOverlay.zip"
 $taskEntry.DownloadLinkUpdate = "$taskReleaseBase/PluginChatOverlay.zip"
 $taskEntry.LastUpdate = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-$taskEntry.Changelog = '設定画面と操作メニューが英語・日本語に対応しました。ゲームログの分類名も表示言語に合わせます。UI方式と言語の切り替えは「基本」にまとめました。'
+$taskEntry.Changelog = '設定画面のチェックボックスやスライダーを整理し、数値を直接入力しやすくしました。Dalamud 15.0.4.2に対応しました。'
 $taskEntry | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath (Join-Path $taskDirectory 'repo-entry.json') -Encoding utf8NoBOM
 Write-Output "Verified release package: $taskZip"
 Write-Output "ZIP SHA256: $taskHash"

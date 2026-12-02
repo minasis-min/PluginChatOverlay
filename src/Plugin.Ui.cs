@@ -1,4 +1,5 @@
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface;
 using Dalamud.Interface.Utility;
 using MinasisUI;
 using MinasisUI.Workspace;
@@ -113,7 +114,13 @@ public sealed partial class Plugin
     }
     private bool UiDropdown(string id,string label,ref int selected,IReadOnlyList<UiChoice> choices,float width)
     {
-        if(minasisFrame) { ImGui.SetNextItemWidth(width); return ui.Dropdown(id,label,ref selected,choices); }
+        if (minasisFrame && workspace != null)
+        {
+            var changedChoice = workspace.SettingsForm.Choice(id, label, "", ref selected,
+                choices.Select(choice => new SoftCharcoalFlowUiKit.UiChoice(choice.Id, choice.Label)).ToArray());
+            return changedChoice;
+        }
+        if (minasisFrame) return ui.Dropdown(id, label, ref selected, choices);
         ImGui.TextUnformatted(label);
         ImGui.SetNextItemWidth(Math.Min(width,Math.Max(1,ImGui.GetContentRegionAvail().X)));
         var preview=selected>=0 && selected<choices.Count ? choices[selected].Label : PluginText.Get("NoSelection");
@@ -137,13 +144,21 @@ public sealed partial class Plugin
         try { ImGui.TextWrapped(text); }
         finally { ImGui.PopStyleColor(); }
     }
-    private bool UiCheckbox(string label, ref bool value) => minasisFrame
-        ? ui.Checkbox(label, VisibleLabel(label), ref value) : ImGui.Checkbox(label, ref value);
+    private bool UiCheckbox(string label, ref bool value, string help = "") => minasisFrame
+        ? workspace?.SettingsForm.Checkbox(SettingId(label), VisibleLabel(label), ref value, help)
+            ?? ui.Checkbox(label, VisibleLabel(label), ref value)
+        : ImGui.Checkbox(label, ref value);
     private bool UiButton(string label) => minasisFrame
         ? workspace?.Flow.Button(label, VisibleLabel(label)) ?? ui.Button(label, VisibleLabel(label)) : ImGui.Button(label);
-    // The active theme supplies Minasis colors; keep the host's inline step buttons and label layout.
-    private bool UiInputInt(string label, ref int value, int step = 1, int stepFast = 100)
-        => minasisFrame ? ui.InputInt(label, VisibleLabel(label), ref value, step) : ImGui.InputInt(label, ref value, step, stepFast);
+    private bool UiPrimaryAction(string label, FontAwesomeIcon icon) => minasisFrame && workspace != null
+        ? workspace.Flow.Command(SettingId(label), VisibleLabel(label), SoftCharcoalFlowUiKit.CommandRole.Primary, glyph: icon.ToIconString())
+        : UiButton(label);
+    // Settings rows own the Minasis input layout; native UI retains host controls.
+    private bool UiInputInt(string label, ref int value, int step = 1, int stepFast = 100,
+        int min = int.MinValue, int max = int.MaxValue)
+        => minasisFrame ? workspace?.SettingsForm.Integer(SettingId(label), VisibleLabel(label), ref value, step: step, min: min, max: max)
+            ?? ui.InputInt(label, VisibleLabel(label), ref value, step, min: min, max: max)
+            : ImGui.InputInt(label, ref value, step, stepFast);
     private bool UiListCheckbox(string label, ref bool value) => minasisFrame && workspace != null
         ? workspace.Flow.CompactCheckbox(label, VisibleLabel(label), ref value) : UiCheckbox(label, ref value);
     private void UiTooltip(string text,System.Numerics.Vector2? anchor = null)
@@ -173,9 +188,19 @@ public sealed partial class Plugin
         return clicked && ImGui.GetIO().KeyCtrl && ImGui.GetIO().KeyShift;
     }
     private bool UiInputText(string label, ref string value, int maxLength) => minasisFrame
-        ? ui.InputText(label, VisibleLabel(label), ref value, maxLength) : ImGui.InputText(label, ref value, maxLength);
-    private bool UiSlider(string label, ref float value, float min, float max, string format = "%.0f") => minasisFrame
-        ? ui.Slider(label, VisibleLabel(label), ref value, min, max, format) : ImGui.SliderFloat(label, ref value, min, max, format);
+        ? workspace?.SettingsForm.TextEntry(SettingId(label), VisibleLabel(label), "", ref value, maxLength)
+            ?? ui.InputText(label, VisibleLabel(label), ref value, maxLength)
+        : ImGui.InputText(label, ref value, maxLength);
+    private bool UiSlider(string label, ref float value, float min, float max, string format = "%.0f%%")
+        => minasisFrame
+            ? workspace.SettingsForm.Slider(SettingId(label), VisibleLabel(label), ref value, min: min, max: max, format: format)
+            : ImGui.SliderFloat(label, ref value, min, max, format);
+
+    private static string SettingId(string label)
+    {
+        var marker = label.IndexOf("###", StringComparison.Ordinal);
+        return marker < 0 ? label : label[(marker + 3)..];
+    }
     private static string VisibleLabel(string label)
     {
         var marker = label.IndexOf("##", StringComparison.Ordinal);

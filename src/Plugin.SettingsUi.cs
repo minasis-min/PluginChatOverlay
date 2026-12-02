@@ -42,8 +42,8 @@ public sealed partial class Plugin
         var enabled = settings.Enabled;
         if (UiCheckbox(PluginText.Label("SeparatePluginMessages"), ref enabled)) { settings.Enabled = enabled; changed = true; }
         var copyGame = settings.CopyGameLogs;
-        if (UiCheckbox(PluginText.Label("CopyGameLogs"), ref copyGame)) { settings.CopyGameLogs = copyGame; changed = true; }
-        UiDescription(PluginText.Get("ShowsCopiesInPCOWhileKeeping"));
+        if (UiCheckbox(PluginText.Label("CopyGameLogs"), ref copyGame, PluginText.Get("ShowsCopiesInPCOWhileKeeping"))) { settings.CopyGameLogs = copyGame; changed = true; }
+        if (!minasisFrame) UiDescription(PluginText.Get("ShowsCopiesInPCOWhileKeeping"));
         var visible = settings.Visible;
         if (UiCheckbox(PluginText.Label("ShowChatWindow"), ref visible)) { settings.Visible = visible; changed = true; }
         var cutscene = settings.HideDuringCutscene;
@@ -111,7 +111,7 @@ public sealed partial class Plugin
         if (!fontSizeEdited) editedFontSize = (int)MathF.Round(settings.FontSize);
         ImGui.SetNextItemWidth(180);
         if (UiInputInt(PluginText.Label("TextSizePx"), ref editedFontSize, 1, 5)) fontSizeEdited = true;
-        if (UiButton(PluginText.Label("ApplyTextSize")))
+        if (UiPrimaryAction(PluginText.Label("ApplyTextSize"), Dalamud.Interface.FontAwesomeIcon.Check))
         {
             settings.FontSize = Math.Clamp(editedFontSize, 10, 36);
             RebuildChatFont(); changed = true;
@@ -121,7 +121,7 @@ public sealed partial class Plugin
         ImGui.SetNextItemWidth(180);
         if (UiInputInt(PluginText.Label("LineSpacingAdjustmentPx"), ref lineSpacing, 1, 4))
         { settings.LineSpacing = lineSpacing; settings.NormalizeLineSpacing(); changed = true; }
-        ImGui.SameLine();
+        if (!minasisFrame) ImGui.SameLine();
         if (UiButton(PluginText.Label("ResetLineSpacing"))) { settings.LineSpacing = 0; changed = true; }
         UiDescription(PluginText.Format("ToPxNegativeValuesTightenSpacing", settings.MinimumLineSpacing));
         ImGui.BeginDisabled(!settings.IsCustomAppearance);
@@ -131,10 +131,10 @@ public sealed partial class Plugin
             var gap = (settings.CustomMessageGap ?? 0) * scale;
             ImGui.SetNextItemWidth(180);
             var gapChanged = minasisFrame
-                ? ui.InputFloat("message-gap", PluginText.Get("MessageSpacingPx"), ref gap, 1, true, 0, 80 * scale, "%.1f")
+                ? workspace.SettingsForm.Decimal("message-gap", PluginText.Get("MessageSpacingPx"), ref gap, step: 1, min: 0, max: 80 * scale, format: "%.1f")
                 : ImGui.InputFloat(PluginText.Get("MessageSpacingPx"), ref gap, 1, 4, "%.1f");
             if (gapChanged && float.IsFinite(gap)) { settings.CustomMessageGap = Math.Clamp(gap / scale, 0, 80); changed = true; }
-            ImGui.SameLine();
+            if (!minasisFrame) ImGui.SameLine();
             if (UiButton(PluginText.Label("ResetMessageSpacing")))
             { settings.CustomMessageGap = settings.CustomChatStyle?.MessageGap ?? ImGui.GetStyle().ItemSpacing.Y / scale; changed = true; }
         }
@@ -177,8 +177,15 @@ public sealed partial class Plugin
         finally { ImGui.EndDisabled(); }
         var rgba = ImGui.ColorConvertU32ToFloat4(settings.TimestampColor); var rgb = new Vector3(rgba.X, rgba.Y, rgba.Z);
         ImGui.SetNextItemWidth(240);
-        if (ImGui.ColorEdit3(PluginText.Label("TimestampColor"), ref rgb)) { settings.TimestampColor = ImGui.ColorConvertFloat4ToU32(new(rgb, 1)); changed = true; }
-        ImGui.SameLine();
+        var colorChanged = minasisFrame
+            ? workspace.SettingsForm.Color("timestamp-color", PluginText.Get("TimestampColor"), ref rgba)
+            : ImGui.ColorEdit3(PluginText.Label("TimestampColor"), ref rgb);
+        if (colorChanged)
+        {
+            if (minasisFrame) rgb = new(rgba.X, rgba.Y, rgba.Z);
+            settings.TimestampColor = ImGui.ColorConvertFloat4ToU32(new(rgb, 1)); changed = true;
+        }
+        if (!minasisFrame) ImGui.SameLine();
         if (UiButton(PluginText.Label("ResetToWhite"))) { settings.TimestampColor = 0xFFFFFFFF; changed = true; }
         return changed;
     }
