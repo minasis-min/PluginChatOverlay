@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><AssemblyName>PluginChatOverlay</AssemblyName><Version>1.0.12.0</Version><Authors>min</Authors><Copyright>Copyright (c) 2026, Minasis; original author attribution: min</Copyright><PackageLicenseExpression>MIT</PackageLicenseExpression><AllowUnsafeBlocks>true</AllowUnsafeBlocks><DalamudLibPath>$(MSBuildThisFileDirectory)../.dependencies/Dalamud-15.0.4.2</DalamudLibPath></PropertyGroup>
+  <PropertyGroup><AssemblyName>PluginChatOverlay</AssemblyName><Version>1.0.13.0</Version><Authors>min</Authors><Copyright>Copyright (c) 2026, Minasis; original author attribution: min</Copyright><PackageLicenseExpression>MIT</PackageLicenseExpression><AllowUnsafeBlocks>true</AllowUnsafeBlocks><DalamudLibPath>$(MSBuildThisFileDirectory)../.dependencies/Dalamud-15.0.4.2</DalamudLibPath></PropertyGroup>
   <PropertyGroup Condition="'$(DistributionBuild)' == 'true'"><DefineConstants>$(DefineConstants);DISTRIBUTION</DefineConstants><DebugType>none</DebugType><DebugSymbols>false</DebugSymbols></PropertyGroup>
   <ItemGroup>
     <Reference Include="MinasisUI"><HintPath>../vendor/MinasisUI/1.0.32/MinasisUI.dll</HintPath><Private>true</Private></Reference>

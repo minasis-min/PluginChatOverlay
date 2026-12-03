@@ -4,7 +4,7 @@ using MinasisUI.Workspace;
 namespace PluginChatOverlay;
 public sealed partial class Plugin
 {
-    private static WorkspaceDefinition CreateWorkspaceDefinition() => new("PluginChatOverlay.Config.Workspace", PluginText.Get("PluginChatOverlaySettings2"), "Plugin Chat Overlay", "1.0.12",
+    private static WorkspaceDefinition CreateWorkspaceDefinition() => new("PluginChatOverlay.Config.Workspace", PluginText.Get("PluginChatOverlaySettings2"), "Plugin Chat Overlay", "1.0.13",
     [
         new("basic", PluginText.Get("General"), FontAwesomeIcon.Cog, []),
         new("tabs", PluginText.Get("Tabs"), FontAwesomeIcon.Comments, [new("manage", PluginText.Get("Manage")), new("plugins", PluginText.Get("PluginMessages2")), new("game", PluginText.Get("GameLogs")), new("window", PluginText.Get("Windows"))]),

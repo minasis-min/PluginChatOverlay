@@ -41,6 +41,16 @@ internal static class PresentationChecks
         Check(unicodeMap[0] == new TextCharacter(0, 1) && unicodeMap[3] == new TextCharacter(1, 2) && unicodeMap[7] == new TextCharacter(3, 2) && unicodeMap[8] == new TextCharacter(3, 2) && unicodeMap[10] == new TextCharacter(5, 1), "UTF8 glyph offsets map to Japanese, emoji and combined text clusters");
         GlyphBox[] glyphs = [new(0, 1, Vector2.Zero, new(10, 20)), new(1, 2, new(10, 0), new(20, 20)), new(3, 1, new(0, 20), new(10, 20))];
         Check(FragmentLayout.Caret(glyphs, new(25, 8), 4) == 3 && FragmentLayout.Caret(glyphs, new(2, 25), 4) == 3, "caret uses wrapped glyph rectangles and cluster lengths");
+        var (tightTop, tightHeight) = FragmentLayout.SelectionBand(23, 15);
+        Check(tightTop == 0 && tightHeight == 15 && FragmentLayout.SelectionBand(23, 31) == (4f, 23f),
+            "selection highlight stays within tight rows and centers on text in loose rows");
+        GlyphBox[] unevenLines = [
+            new(0, 1, new(240, tightTop), new(10, tightHeight)),
+            new(1, 1, new(0, 15 + tightTop), new(10, tightHeight)),
+            new(2, 1, new(10, 15 + tightTop), new(10, tightHeight))];
+        Check(FragmentLayout.Caret(unevenLines, new(245, 20), 3) == 3
+            && FragmentLayout.Caret(unevenLines, new(2, 16), 3) == 1,
+            "dragging past a short wrapped line keeps its own selection endpoints");
         var record = new ChatRecord(1, 1, 0, 0, 0, [], [], "") { ReceivedAt = new DateTimeOffset(2026, 10, 8, 23, 34, 0, TimeSpan.FromHours(9)) };
         Check(ChatClock.Format(record) == "[23:34]", "local timestamp minute format");
         var morning = record with { ReceivedAt = new DateTimeOffset(new DateTime(2026, 10, 12, 5, 12, 0, DateTimeKind.Local)) };

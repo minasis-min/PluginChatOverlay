@@ -90,7 +90,7 @@ $taskEntry.CategoryTags = @('UI')
 $taskEntry.DownloadLinkInstall = "$taskReleaseBase/PluginChatOverlay.zip"
 $taskEntry.DownloadLinkUpdate = "$taskReleaseBase/PluginChatOverlay.zip"
 $taskEntry.LastUpdate = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-$taskEntry.Changelog = '設定画面のチェックボックスやスライダーを整理し、数値を直接入力しやすくしました。Dalamud 15.0.4.2に対応しました。'
+$taskEntry.Changelog = '行間を詰めた状態でチャットの折り返し行をドラッグ選択すると、選択範囲がずれる不具合を修正しました。'
 $taskEntry | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath (Join-Path $taskDirectory 'repo-entry.json') -Encoding utf8NoBOM
 Write-Output "Verified release package: $taskZip"
 Write-Output "ZIP SHA256: $taskHash"

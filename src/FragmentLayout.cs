@@ -72,10 +72,11 @@ internal sealed class FragmentLayout
                 previous = fragment.LastRune;
             }
             // All glyphs in a surrogate/combining sequence share one selection unit.
+            var (top, height) = SelectionBand(fontSize, lineHeight);
             return result.GroupBy(g => (g.Character, g.Length, g.Position.Y)).Select(group =>
             {
                 var left = group.Min(g => g.Position.X); var right = group.Max(g => g.Position.X + g.Size.X);
-                return new GlyphBox(group.Key.Character, group.Key.Length, new(left, group.Key.Y), new(right - left, fontSize));
+                return new GlyphBox(group.Key.Character, group.Key.Length, new(left, group.Key.Y + top), new(right - left, height));
             }).ToArray();
         }
         catch (Exception ex) { failed = true; Status = "文章選択の配置情報を取得できません: " + ex.Message; return []; }
@@ -109,16 +110,26 @@ internal sealed class FragmentLayout
         return true;
     }
     private readonly record struct Fragment(int From, int To, Vector2 Offset, Rune LastRune, bool SoftHyphen);
+    internal static (float Top, float Height) SelectionBand(float fontSize, float lineHeight)
+        => (MathF.Max(0, MathF.Round((lineHeight - fontSize) / 2)), MathF.Min(fontSize, lineHeight));
+
     internal static int Caret(GlyphBox[] glyphs, Vector2 point, int textLength)
     {
         if (glyphs.Length == 0) return point.X <= 0 ? 0 : textLength;
-        GlyphBox nearest = default; var distance = float.MaxValue;
+        GlyphBox nearest = default;
+        var nearestLine = float.PositiveInfinity;
+        var nearestX = float.PositiveInfinity;
         foreach (var glyph in glyphs)
         {
-            var dx = Math.Max(glyph.Position.X - point.X, Math.Max(0, point.X - glyph.Position.X - glyph.Size.X));
-            var dy = Math.Max(glyph.Position.Y - point.Y, Math.Max(0, point.Y - glyph.Position.Y - glyph.Size.Y));
-            var score = dy * dy * 100 + dx * dx;
-            if (score < distance) { distance = score; nearest = glyph; }
+            // Choose a visual line before choosing a character. A long line above
+            // must not take the pointer away from the end of a shorter line.
+            var lineDistance = MathF.Abs(point.Y - (glyph.Position.Y + glyph.Size.Y / 2));
+            if (lineDistance > nearestLine) continue;
+            var horizontal = Math.Max(glyph.Position.X - point.X, Math.Max(0, point.X - glyph.Position.X - glyph.Size.X));
+            if (lineDistance == nearestLine && horizontal >= nearestX) continue;
+            nearest = glyph;
+            nearestLine = lineDistance;
+            nearestX = horizontal;
         }
         return Math.Clamp(point.X < nearest.Position.X + nearest.Size.X / 2 ? nearest.Character : nearest.Character + nearest.Length, 0, textLength);
     }

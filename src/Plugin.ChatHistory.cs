@@ -239,11 +239,15 @@ public sealed partial class Plugin
             if (!anchored && y + row.Height > scroll) { state.AnchorId = doc.Record.Id; state.AnchorOffset = scroll - y; anchored = true; }
             if (y + row.Height < scroll - settings.FontSize || y > scroll + viewHeight)
             { row.Glyphs = []; y += row.Height; continue; }
-            ImGui.SetCursorPos(new(origin.X, origin.Y + y)); var rowScreen = ImGui.GetCursorScreenPos();
+            ImGui.SetCursorPos(new(origin.X, origin.Y + y));
+            var cursor = ImGui.GetCursorScreenPos();
+            // Dalamud rounds the SeString drawing origin to whole pixels.
+            var rowScreen = new Vector2(MathF.Round(cursor.X), MathF.Round(cursor.Y));
             ImGui.PushID(doc.Record.Id.ToString());
             try
             {
                 var drawStyle = style;
+                drawStyle.ScreenOffset = rowScreen;
                 var result = ImGuiHelpers.SeStringWrapped(doc.Bytes, drawStyle, pass || blockPointer ? default : new ImGuiId("message"));
                 row.Height = ChatRowGeometry.Advance(result.Size.Y, lineHeight, spacing);
                 row.MessageGap = spacing;
