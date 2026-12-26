@@ -9,7 +9,8 @@ if(args.Length==2 && args[0]=="--inspect") { ApiInspection.Run(args[1]); return;
 if(args.Length==2 && args[0]=="--game-colors") { ApiInspection.GameColors(args[1]); return; }
 if(args.Length==2 && args[0]=="--plugin-colors") { ApiInspection.PluginColors(args[1]); return; }
 
-if(args.Length==1 && args[0]=="--chat-fingerprint") { var t=typeof(IChatGui).Assembly.GetType("Dalamud.Game.Gui.ChatGui")!; foreach(var name in new[]{"UpdateQueue","HandlePrintMessageDetour"}) Console.WriteLine(name+" "+MethodCompatibility.Fingerprint(t.GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic)!)); return; }
+if(args.Length==1 && args[0]=="--chat-boundary") { CaptureBoundaryChecks.Run(); return; }
+if(args.Length==1 && args[0]=="--chat-fingerprint") { var t=typeof(IChatGui).Assembly.GetType("Dalamud.Game.Gui.ChatGui")!; foreach(var name in new[]{"UpdateQueue","HandlePrintMessageDetour"}) Console.WriteLine(name+" "+MethodCompatibility.ChatContract(t.GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic)!)); return; }
 if(args.Length==1 && args[0]=="--tooltip-contract") { Console.WriteLine(NativeTooltipCompatibility.Fingerprint()); return; }
 if(args.Length==1 && args[0]=="--tooltip-parts") { var parts=new Dictionary<string,string>(); NativeTooltipCompatibility.Fingerprint(observe:(k,v)=>parts[k]=v); Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(parts)); return; }
 if(args.Length==2 && args[0]=="--native-log-data") { GameLogChecks.RunGameData(args[1]); return; }

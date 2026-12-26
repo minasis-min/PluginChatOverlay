@@ -13,7 +13,10 @@ internal static class MethodCompatibility
         .Where(f => f.FieldType == typeof(OpCode)).Select(f => (OpCode)f.GetValue(null)!)
         .ToDictionary(o => unchecked((ushort)o.Value));
 
-    internal static string Fingerprint(MethodBase method)
+    internal static string Fingerprint(MethodBase method) => Compute(method, false);
+    internal static string ChatContract(MethodBase method) => Compute(method, true);
+
+    private static string Compute(MethodBase method, bool chat)
     {
         var body = method.GetMethodBody() ?? throw new NotSupportedException("Managed body unavailable");
         var bytes = body.GetILAsByteArray()!;
@@ -54,10 +57,52 @@ internal static class MethodCompatibility
             }
             instructions.Add((start, op.Name!, operand, targets));
         }
+        // Canonicalize encodings only. Retain call operands, control flow and EH boundaries.
+        var locals = new Dictionary<int, int>();
+        var aliases = new Dictionary<int, int>();
+        if (chat)
+        {
+            var next = bytes.Length;
+            for (int j = instructions.Count - 1; j >= 0; j--)
+            {
+                var item = instructions[j];
+                if (item.Opcode == "nop") aliases[item.Offset] = next;
+                else next = item.Offset;
+            }
+            instructions.RemoveAll(i => i.Opcode == "nop");
+            for (int j = 0; j < instructions.Count; j++)
+            {
+                var (offset, op, arg, targets) = instructions[j];
+                if (op.EndsWith(".s", StringComparison.Ordinal)) op = op[..^2];
+                if (op.StartsWith("ldc.i4.", StringComparison.Ordinal))
+                {
+                    arg = op == "ldc.i4.m1" ? "-1" : op[7..];
+                    op = "ldc.i4";
+                }
+                if (op.StartsWith("ldloc.") || op.StartsWith("stloc.") || op.StartsWith("ldarg."))
+                {
+                    arg = op[6..];
+                    op = op[..5];
+                }
+                if (op is "ldloc" or "ldloca" or "stloc")
+                {
+                    int slot = int.Parse(arg);
+                    locals.TryAdd(slot, locals.Count);
+                    arg = locals[slot].ToString();
+                }
+                // Only these two audited BCL containers of this exact element are equivalent.
+                if (method.Name == "UpdateQueue" && op is "ldfld" or "callvirt")
+                    arg = arg.Replace("System.Collections.Concurrent.ConcurrentQueue`1<Dalamud.Game.Text.XivChatEntry>",
+                        "System.Collections.Generic.Queue`1<Dalamud.Game.Text.XivChatEntry>", StringComparison.Ordinal);
+                instructions[j] = (offset, op, arg, targets);
+            }
+        }
         var offsets = instructions.Select((i, index) => (i.Offset, index)).ToDictionary(p => p.Offset, p => p.index);
         offsets[bytes.Length] = instructions.Count;
+        foreach (var pair in aliases) offsets[pair.Key] = offsets[pair.Value];
         var text = new StringBuilder(Member(method)).Append('|').Append(body.InitLocals);
-        foreach (var local in body.LocalVariables) text.Append('|').Append(TypeName(local.LocalType)).Append(':').Append(local.IsPinned);
+        if (chat) text.Append('|').Append(method.CallingConvention);
+        foreach (var local in chat ? locals.OrderBy(x => x.Value).Select(x => body.LocalVariables[x.Key]) : body.LocalVariables) text.Append('|').Append(TypeName(local.LocalType)).Append(':').Append(local.IsPinned);
         foreach (var i in instructions)
         {
             var opcode = i.Targets != null && i.Opcode.EndsWith(".s", StringComparison.Ordinal) ? i.Opcode[..^2] : i.Opcode;

@@ -41,8 +41,8 @@ internal sealed class ChatCapture : IDisposable
             var detour = type.GetMethod("HandlePrintMessageDetour", flags)!;
             var update = type.GetMethod("UpdateQueue", flags)!;
             if (detour == null || update == null) throw new MissingMethodException("チャット経路が未対応です。");
-            var detourFingerprint = MethodCompatibility.Fingerprint(detour);
-            var queueFingerprint = MethodCompatibility.Fingerprint(update);
+            var detourFingerprint = MethodCompatibility.ChatContract(detour);
+            var queueFingerprint = MethodCompatibility.ChatContract(update);
             CompatibilityDiagnostic = ChatCompatibility.Diagnose(detourFingerprint, queueFingerprint);
             if (!ChatCompatibility.MatchesFingerprints(detourFingerprint, queueFingerprint))
                 throw new NotSupportedException(CompatibilityDiagnostic);

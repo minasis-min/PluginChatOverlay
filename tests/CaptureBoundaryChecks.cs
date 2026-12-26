@@ -1,6 +1,9 @@
 using System.Reflection;
+using System.Reflection.Emit;
 using Dalamud.Game.Chat;
 using Dalamud.Game.Text;
+using Dalamud.Game.Text.SeStringHandling;
+using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Dalamud.Plugin.Services;
 using PluginChatOverlay;
 
@@ -103,7 +106,115 @@ internal static class CaptureBoundaryChecks
         CaptureCallProbe.Call(() => { if (handlers.TryGetValue("ChatMessageHandled", out var final)) final.DynamicInvoke(eventMessage); });
         Check(isolatedHistory.Snapshot().Single().Plain == "message A" && isolatedCapture.Captured == 1,
             "skipped final event for A followed by early-hidden B never replaces A or captures B");
+        isolatedCapture.Dispose();
+        Check(handlers.Count == 0, "unload removes the chat handler before reconnect");
+        Check(ChatCompatibility.MatchesFingerprints(ChatCompatibility.DetourFingerprint, ChatCompatibility.QueueFingerprint)
+            && ChatCompatibility.Diagnose(ChatCompatibility.DetourFingerprint, ChatCompatibility.QueueFingerprint) == "互換性あり"
+            && !ChatCompatibility.MatchesFingerprints("changed", ChatCompatibility.QueueFingerprint),
+            "concurrent queue requires the audited message detour");
+
+        ContractVariants();
+        var notifications = new History();
+        var source = ChatCallOrigin.Plugin;
+        enabled = true;
+        using var reconnect = new ChatCapture(isolatedChat, framework, log, notifications, () => enabled, () => source);
+        var receive = (IChatGui.OnHandleableChatMessageDelegate)handlers["CheckMessageHandled"];
+        var link = new DalamudLinkPayload();
+        typeof(DalamudLinkPayload).GetProperty("Plugin")!.SetValue(link, "Dalamud");
+        typeof(DalamudLinkPayload).GetProperty("CommandId")!.SetValue(link, 1u);
+        var notice = new SeString(new TextPayload("更新: "), link, new TextPayload("[Open plugin changelogs]"), RawPayload.LinkTerminator);
+        var kind = XivChatType.SystemMessage;
+        var prevented = 0;
+        object? Prevent() { handled = true; prevented++; return null; }
+        ((ServiceProxy)eventMessage).Result = (method, _) => method.Name switch
+        {
+            "get_LogKind" => kind,
+            "get_SourceKind" or "get_TargetKind" => default(XivChatRelationKind),
+            "get_Timestamp" => 0,
+            "get_Sender" => new SeString(),
+            "get_Message" => notice,
+            "get_IsHandled" => handled,
+            "PreventOriginal" => Prevent(),
+            _ => throw new Exception(method.Name)
+        };
+        handled = false;
+        receive(eventMessage);
+        receive(eventMessage);
+        var first = notifications.Snapshot().Single();
+        Check(prevented == 1 && first.Origin == ChatRecordOrigin.Plugin && first.Body.SequenceEqual(notice.Encode())
+            && SeString.Parse(first.Body).Payloads.OfType<DalamudLinkPayload>().Single().CommandId == 1,
+            "changelog link survives migration once even if the handled event is presented again");
+        foreach (var line in new[] { "NoTankYou は v7.4.5.6 に更新されました。", "》 Splatoon updated to v3.9.3.1.",
+            "Developer Mode is enabled. [Learn more here]", "[Example] Warning", "[Example] Error", "unknown format" })
+        {
+            handled = false;
+            notice = new SeString(new TextPayload(line));
+            receive(eventMessage);
+            Check(handled && notifications.Snapshot().Count(r => r.Plain == line) == 1,
+                "queued message retained exactly once: " + line);
+        }
+        handled = false;
+        source = ChatCallOrigin.Unknown;
+        receive(eventMessage);
+        source = ChatCallOrigin.Game;
+        receive(eventMessage);
+        notice = new SeString(new TextPayload("NoTankYou は v7.4.5.6 に更新されました。"));
+        kind = XivChatType.Say;
+        receive(eventMessage);
+        kind = XivChatType.SystemMessage;
+        receive(eventMessage);
+        source = ChatCallOrigin.Plugin;
+        enabled = false;
+        receive(eventMessage);
+        Check(!handled && prevented == 7 && notifications.Snapshot().Length == 7 && reconnect.Failures == 0,
+            "unknown origin, native system, player lookalikes and disabled separation preserve originals");
+        enabled = true;
+        ((ServiceProxy)eventMessage).Result = (method, _) => method.Name == "get_IsHandled" ? false :
+            method.Name == "PreventOriginal" ? Prevent() : throw new IOException("copy failed");
+        receive(eventMessage);
+        Check(prevented == 7 && reconnect.Failures == 1 && notifications.Snapshot().Length == 7,
+            "copy failure leaves the original visible");
     }
+    private static void ContractVariants()
+    {
+        string Shape(int variant)
+        {
+            var assembly = AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("Fixture"), AssemblyBuilderAccess.Run);
+            var type = assembly.DefineDynamicModule("test").DefineType("TestQueue");
+            var queue = (variant == 2 ? typeof(System.Collections.Concurrent.ConcurrentQueue<>) : typeof(Queue<>))
+                .MakeGenericType(variant == 3 ? typeof(string) : typeof(XivChatEntry));
+            var field = type.DefineField("queue", queue, FieldAttributes.Public);
+            var method = type.DefineMethod("UpdateQueue", MethodAttributes.Public, typeof(void),
+                variant == 4 ? new[] { typeof(int) } : Type.EmptyTypes);
+            var il = method.GetILGenerator();
+            bool compact = variant != 0;
+            if (compact) { il.DeclareLocal(typeof(long)); il.Emit(OpCodes.Nop); }
+            var local = il.DeclareLocal(typeof(int));
+            var skip = il.DefineLabel();
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Ldfld, field);
+            il.Emit(OpCodes.Callvirt, queue.GetProperty("Count")!.GetMethod!);
+            il.Emit(compact ? OpCodes.Brfalse_S : OpCodes.Brfalse, skip);
+            if (compact) il.Emit(variant == 5 ? OpCodes.Ldc_I4_2 : OpCodes.Ldc_I4_1);
+            else il.Emit(OpCodes.Ldc_I4, 1);
+            if (compact) { il.Emit(OpCodes.Stloc_1); il.Emit(OpCodes.Ldloc_1); }
+            else { il.Emit(OpCodes.Stloc, (short)local.LocalIndex); il.Emit(OpCodes.Ldloc, (short)local.LocalIndex); }
+            il.Emit(OpCodes.Ldc_I4_3);
+            var min = typeof(Math).GetMethod("Min", [typeof(int), typeof(int)])!;
+            var max = typeof(Math).GetMethod("Max", [typeof(int), typeof(int)])!;
+            il.Emit(OpCodes.Call, variant == 6 ? max : min);
+            il.Emit(OpCodes.Ldc_I4_0);
+            il.Emit(OpCodes.Call, variant == 6 ? min : max);
+            il.Emit(OpCodes.Pop);
+            il.MarkLabel(skip);
+            il.Emit(OpCodes.Ret);
+            return MethodCompatibility.ChatContract(type.CreateType()!.GetMethod("UpdateQueue")!);
+        }
+        var baseline = Shape(0);
+        Check(Shape(1) == baseline && Shape(2) == baseline, "encoding, nop, local renumbering and equivalent BCL queue tolerated");
+        Check(Enumerable.Range(3,4).All(i => Shape(i) != baseline), "element, signature, argument and call order changes rejected");
+    }
+
     private static void Check(bool ok, string name) { if (!ok) throw new Exception(name); Console.WriteLine("PASS " + name); }
 }
 

@@ -90,7 +90,7 @@ $taskEntry.CategoryTags = @('UI')
 $taskEntry.DownloadLinkInstall = "$taskReleaseBase/PluginChatOverlay.zip"
 $taskEntry.DownloadLinkUpdate = "$taskReleaseBase/PluginChatOverlay.zip"
 $taskEntry.LastUpdate = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
-$taskEntry.Changelog = '行間を詰めた状態でチャットの折り返し行をドラッグ選択すると、選択範囲がずれる不具合を修正しました。'
+$taskEntry.Changelog = 'Dalamudの軽微な更新後にプラグイン通知の分離が止まる問題を改善しました。通知処理の互換性を確認できない場合は、通常のチャットに表示します。'
 $taskEntry | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath (Join-Path $taskDirectory 'repo-entry.json') -Encoding utf8NoBOM
 Write-Output "Verified release package: $taskZip"
 Write-Output "ZIP SHA256: $taskHash"

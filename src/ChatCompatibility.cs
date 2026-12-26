@@ -4,10 +4,11 @@ namespace PluginChatOverlay;
 
 internal static class ChatCompatibility
 {
-    internal const string QueueFingerprint = "2F8A8817481E74DD354EC5A5DE12C57C35E5D43D722BB517D20F3A40BCF8FB8F";
-    internal const string DetourFingerprint = "1CB21AC76FA5C0DB030A3590022AB05082248ACB1319BF392A9828EF0BB2C60E";
+    // Contract of the audited dequeue loop and event handler, after encoding normalization.
+    internal const string QueueFingerprint = "6A454AE53140B8C8AD06A119165B5F6F662BCDF13B24267AC241E2A90D44310E";
+    internal const string DetourFingerprint = "0585A2D0D48B42B8FAAC1886EF7AF328946A2F6FD356976004B1DCDEBDFC1153";
     internal static bool Matches(MethodBase detour, MethodBase update) =>
-        MatchesFingerprints(MethodCompatibility.Fingerprint(detour), MethodCompatibility.Fingerprint(update));
+        MatchesFingerprints(MethodCompatibility.ChatContract(detour), MethodCompatibility.ChatContract(update));
     internal static bool MatchesFingerprints(string detour, string queue) =>
         detour == DetourFingerprint && queue == QueueFingerprint;
     internal static string Diagnose(string detour, string queue)
